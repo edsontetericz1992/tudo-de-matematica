@@ -57,11 +57,11 @@ body.noturno #painelConfig .caixa{background:#1c2342;color:#e8eaf2}
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=30"></script>
-<script src="anos1.js?v=30"></script>
-<script src="anos2.js?v=30"></script>
-<script src="exercicios1.js?v=30"></script>
-<script src="exercicios2.js?v=30"></script>
+<script src="config.js?v=32"></script>
+<script src="anos1.js?v=32"></script>
+<script src="anos2.js?v=32"></script>
+<script src="exercicios1.js?v=32"></script>
+<script src="exercicios2.js?v=32"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 if(localStorage.getItem('modoNoturno')==='sim')document.body.classList.add('noturno');
@@ -97,7 +97,7 @@ html+='<div class="balao" onclick="abrirAno('+i+')">'
 });
 document.getElementById('anos').innerHTML=html;
 }
-function abrirAno(i){location.href='ano.html?v=30&ano='+i;}
+function abrirAno(i){location.href='ano.html?v=32&ano='+i;}
 function abrirConfig(){
 document.getElementById('configNome').value=localStorage.getItem('nomeUsuario')||'';
 atualizarBotaoNoturno();

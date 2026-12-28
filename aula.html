@@ -4,37 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aula - Tudo de Matemática</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{font-family:Arial,sans-serif;box-sizing:border-box}
 body{margin:0;background:#f7f8fa;color:#21242c}
-header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}
+header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;flex-wrap:wrap;gap:10px}
 .logo{font-size:22px;font-weight:bold;color:#1865f2}
-main{max-width:800px;margin:20px auto;background:#fff;padding:28px;border-radius:16px}
+main{max-width:800px;margin:auto;padding:20px}
+.card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:24px;line-height:1.7;font-size:18px}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
-li{margin:8px 0;font-size:17px}
-p{font-size:17px;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
 <div class="logo">Tudo de Matemática</div>
-<button class="sec" onclick="voltar()">⬅ Voltar pras atividades</button>
+<button class="sec" onclick="voltar()">⬅ Voltar pros módulos</button>
 </header>
 <main>
-<p id="aulaAno" style="color:#1865f2;font-weight:bold"></p>
-<h1 id="aulaTitulo">Carregando...</h1>
-<p id="aulaInfo"></p>
-<h3>Nesta aula você vai aprender:</h3>
-<ul id="aulaTopicos"></ul>
-<div id="aulaExtra"></div>
-<button onclick="concluir()">✅ Concluir módulo e ganhar pontos</button>
-<button class="sec" onclick="voltar()">Voltar e fazer outra atividade</button>
-<p id="msgAula"></p>
+<h1 id="tituloAula" style="text-align:center">Carregando...</h1>
+<p id="infoAula" style="text-align:center"></p>
+<section class="card" id="textoAula"></section>
+<p style="text-align:center">
+<button onclick="concluir()">✅ Concluir módulo e ganhar 20 pontos</button>
+</p>
 </main>
-<script src="anos1.js"></script>
-<script src="anos2.js"></script>
-<script src="aula.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=9"></script>
+<script src="anos1.js?v=9"></script>
+<script src="anos2.js?v=9"></script>
+<script src="conteudo1.js?v=9"></script>
+<script src="aula.js?v=9"></script>
 </body>
 </html>

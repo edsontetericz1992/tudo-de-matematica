@@ -1,7 +1,31 @@
-const ANOS=[
-{ano:'1º ano Fundamental',modulos:[['Números até 10',6,'Contar objetos; Ligar número à quantidade; Escrever de 0 a 10; Ordem crescente e decrescente'],['Antes, depois e entre',3,'Antecessor e sucessor; Número que falta; Reta numérica'],['Comparar quantidades',3,'Mais, menos e igual; Maior e menor; Primeiro, segundo e terceiro'],['Números até 20',4,'Contagem até 20; Dezena e unidade; Agrupar de 10 em 10'],['Adição inicial',6,'Juntar objetos; Somar com desenho; Somar na reta numérica'],['Subtração inicial',6,'Tirar objetos; Quanto sobrou; Quanto falta'],['Formas geométricas',4,'Quadrado, círculo, triângulo e retângulo; Formas no dia a dia'],['Medidas do dia a dia',4,'Mais comprido e mais curto; Mais pesado e mais leve; Dias da semana'],['Dinheiro inicial',2,'Moedas e cédulas; Juntar valores pequenos']]},
-{ano:'2º ano Fundamental',modulos:[['Números até 100',5,'Dezena e unidade; Contar de 2 em 2 e 5 em 5; Par e ímpar'],['Adição sem e com reserva',9,'Conta armada; O vai um; Somas até 100'],['Subtração sem e com reserva',9,'Conta armada; O empresta um'],['Problemas de soma e subtração',5,'Juntar, tirar, comparar e completar'],['Multiplicação inicial',5,'Parcelas iguais; Dobro e triplo; Tabuada do 2, 5 e 10'],['Divisão inicial',4,'Repartir igualmente; Metade'],['Geometria e medidas',5,'Lados e vértices; Régua; Relógio; Calendário'],['Dinheiro',3,'Troco simples; Somar preços']]},
-{ano:'3º ano Fundamental',modulos:[['Números até 1.000',5,'Centena, dezena e unidade; Valor de cada algarismo'],['Adição e subtração até 1.000',6,'Conta armada; Prova real; Arredondamento'],['Tabuada completa',8,'Tabuada do 2 ao 9; Truques pra memorizar'],['Multiplicação armada',5,'Por um algarismo; Dezenas e centenas'],['Divisão',6,'Exata e com resto; Repartir e agrupar'],['Frações iniciais',4,'Metade, terço e quarto; Fração de quantidade'],['Geometria',5,'Ângulo reto; Perímetro'],['Medidas',5,'Metro e centímetro; Quilo; Litro; Hora e minuto'],['Gráficos, tabelas e dinheiro',6,'Gráfico de barras; Troco']]},
-{ano:'4º ano Fundamental',modulos:[['Números grandes',5,'Classes e ordens; Valor posicional'],['Adição e subtração grandes',4,'Conta armada; Problemas em duas etapas'],['Multiplicação completa',6,'Por dois algarismos; Por 10, 100 e 1.000'],['Divisão completa',6,'Por um e dois algarismos; Com resto'],['Frações',7,'Equivalentes; Comparação; Mesmo denominador'],['Decimais iniciais',5,'Décimos e centésimos; Dinheiro com vírgula'],['Geometria',6,'Ângulos; Polígonos; Área contando quadradinhos'],['Medidas e conversões',5,'Comprimento; Massa; Tempo'],['Probabilidade e gráficos',6,'Certo, possível e impossível; Gráficos']]},
-{ano:'5º ano Fundamental',modulos:[['Números até milhões',4,'Leitura e escrita; Arredondamento; Números romanos'],['Operações e expressões',6,'Quatro operações; Ordem de cálculo; Parênteses'],['Múltiplos e divisores',5,'Primos iniciais; Divisibilidade por 2, 3, 5 e 10'],['Frações completas',8,'Simplificação; Denominadores diferentes; Número misto'],['Decimais e porcentagem inicial',6,'Operações com decimais; 10, 25, 50 e 100 por cento'],['Geometria plana',6,'Perímetro; Área do quadrado, retângulo e triângulo'],['Volume inicial',3,'Contando cubinhos'],['Plano cartesiano inicial',3,'Par ordenado; Malha quadriculada'],['Estatística e probabilidade',4,'Média inicial; Gráfico de setores; Chance']]}
-];
+{
+ano:'1º ano',
+modulos:[
+{titulo:'Números de 0 a 100',
+texto:'Os números servem para contar. Contamos um de cada vez: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10... Depois do 10 vem 11, 12, 13, até chegar no 100, que é o número cem. Exemplo: se você conta as maçãs 🍎🍎🍎🍎, são 4 maçãs.'},
+{titulo:'Maior, menor e igual',
+texto:'Para comparar dois números, vemos qual representa mais quantidade. Usamos os sinais: > maior que, < menor que e = igual a. Exemplo: 7 > 3, porque 7 é maior que 3. E 5 = 5, porque são iguais.'},
+{titulo:'Antecessor e sucessor',
+texto:'Antecessor é o número que vem antes. Sucessor é o número que vem depois. Exemplo: o antecessor de 8 é 7, e o sucessor de 8 é 9. Na fila: 7, 8, 9.'},
+{titulo:'Dezena e unidade',
+texto:'Quando juntamos 10 unidades, formamos 1 dezena. O número 23 tem 2 dezenas e 3 unidades, porque 23 = 20 + 3. Exemplo: 45 tem 4 dezenas e 5 unidades.'},
+{titulo:'Adição: juntando quantidades',
+texto:'Adicionar é juntar. Usamos o sinal +. Exemplo: Ana tinha 3 lápis e ganhou 2. Fazemos 3 + 2 = 5. Ana ficou com 5 lápis. Na reta numérica, adicionar é andar para a direita.'},
+{titulo:'Subtração: tirando quantidades',
+texto:'Subtrair é tirar. Usamos o sinal −. Exemplo: Pedro tinha 6 balas e comeu 2. Fazemos 6 − 2 = 4. Sobraram 4 balas. Na reta numérica, subtrair é andar para a esquerda.'},
+{titulo:'Problemas de juntar e tirar',
+texto:'Nos problemas, primeiro descobrimos o que aconteceu: juntou ou tirou? Se juntou, somamos. Se tirou, subtraímos. Exemplo: tinha 5 passarinhos e chegaram 3. Juntou, então 5 + 3 = 8 passarinhos.'},
+{titulo:'Formas geométricas',
+texto:'As formas que vemos ao redor têm nome: o quadrado tem 4 lados iguais, o retângulo tem lados opostos iguais, o triângulo tem 3 lados e o círculo é redondo, sem lados. Exemplo: a roda da bicicleta é um círculo.'},
+{titulo:'Posição: esquerda e direita',
+texto:'Usamos palavras para dizer onde as coisas estão: esquerda, direita, em cima, embaixo, dentro, fora, na frente e atrás. Exemplo: o livro está em cima da mesa, e o gato está embaixo da mesa.'},
+{titulo:'Medidas no dia a dia',
+texto:'Medimos o comprimento com régua e fita métrica, o peso com balança e a quantidade de líquido com copos e garrafas. Exemplo: uma garrafa de 1 litro guarda mais água que um copo.'},
+{titulo:'Calendário e tempo',
+texto:'A semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. O ano tem 12 meses, de janeiro a dezembro. Exemplo: se hoje é segunda, amanhã é terça.'},
+{titulo:'Dinheiro: moedas e cédulas',
+texto:'Usamos moedas e cédulas para comprar. Temos moedas de 5, 10, 25 e 50 centavos e de 1 real. Exemplo: duas moedas de 50 centavos juntas valem 1 real.'},
+{titulo:'Gráficos e tabelas',
+texto:'Gráficos e tabelas organizam informações para a gente enxergar melhor. Exemplo: numa tabela de frutas preferidas, se a maçã tem 5 votos e a banana tem 3, a maçã foi a mais escolhida.'}
+]
+},

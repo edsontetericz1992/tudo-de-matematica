@@ -35,7 +35,6 @@ li{margin:8px 0;font-size:17px}
 <div class="logo">Tudo de Matemática</div>
 <div id="areaUsuario">Aprenda no seu ritmo</div>
 </header>
-
 <section class="caixa" id="caixaLogin">
 <h2>Entrar</h2>
 <input id="loginEmail" type="email" placeholder="Seu e-mail">
@@ -45,7 +44,6 @@ li{margin:8px 0;font-size:17px}
 <button class="sec" onclick="recuperar()">Esqueci minha senha</button>
 <p id="msgLogin"></p>
 </section>
-
 <section class="caixa oculto" id="caixaCadastro">
 <h2>Criar conta</h2>
 <input id="cadNome" placeholder="Nome">
@@ -62,49 +60,38 @@ li{margin:8px 0;font-size:17px}
 <button class="sec" onclick="mostrarLogin()">Já tenho conta</button>
 <p id="msgCadastro"></p>
 </section>
-
 <section class="caixa oculto" id="caixaPerfil">
-<img idcação inicial',5,'Somar parcelas iguais; Dobro e triplo; Tabuada do 2, 5 e 10'],
-['Divisão inicial',4,'Repartir igualmente; Metade; Divisão com desenho'],
-['Geometria e medidas',5,'Lados e vértices; Medir com régua; Relógio: hora exata; Calendário'],
-['Dinheiro',3,'Troco simples; Somar preços; Quanto falta pra comprar']]},
-{ano:'3º ano Fundamental',modulos:[
-['Números até 1.000',5,'Centena, dezena e unidade; Leitura e escrita; Valor de cada algarismo'],
-['Adição e subtração até 1.000',6,'Conta armada completa; Prova real; Estimativa e arredondamento'],
-['Tabuada completa',8,'Tabuada do 2 ao 9; Truques pra memorizar'],
-['Multiplicação armada',5,'Multiplicar por um algarismo; Multiplicar dezenas e centenas'],
-['Divisão',6,'Divisão exata e com resto; Repartir e agrupar; Relação com a multiplicação'],
-['Frações iniciais',4,'Metade, terço e quarto; Fração de uma quantidade pequena'],
-['Geometria',5,'Ângulo reto; Quadrado, retângulo e triângulo; Perímetro'],
-['Medidas',5,'Metro e centímetro; Quilo e grama; Litro; Hora e minuto'],
-['Gráficos, tabelas e dinheiro',6,'Ler tabela; Gráfico de barras; Somar compras e calcular troco']]},
-{ano:'4º ano Fundamental',modulos:[
-['Números grandes',5,'Classes e ordens; Leitura de números grandes; Valor posicional'],
-['Adição e subtração grandes',4,'Conta armada completa; Problemas em duas etapas'],
-['Multiplicação completa',6,'Por dois algarismos; Propriedades; Multiplicar por 10, 100 e 1.000'],
-['Divisão completa',6,'Por um e dois algarismos; Com resto; Prova real'],
-['Frações',7,'Numerador e denominador; Equivalentes; Comparação; Soma e subtração com mesmo denominador'],
-['Decimais iniciais',5,'Décimos e centésimos; Dinheiro com vírgula; Soma e subtração de decimais'],
-['Geometria',6,'Retas paralelas e perpendiculares; Ângulos; Polígonos; Área contando quadradinhos'],
-['Medidas e conversões',5,'Quilômetro, metro e centímetro; Massa; Hora, minuto e segundo'],
-['Probabilidade e gráficos',6,'Certo, possível e impossível; Chance com moeda e dado; Gráfico de barras duplas']]},
-{ano:'5º ano Fundamental',modulos:[
-['Números até milhões',4,'Leitura e escrita; Comparação; Arredondamento; Números romanos'],
-['Operações e expressões',6,'Quatro operações juntas; Ordem de cálculo; Parênteses'],
-['Múltiplos e divisores',5,'Múltiplo e divisor; Números primos iniciais; Divisibilidade por 2, 3, 5 e 10'],
-['Frações completas',8,'Equivalentes; Simplificação; Denominadores diferentes; Número misto'],
-['Decimais e porcentagem inicial',6,'Multiplicação e divisão de decimais; 10, 25, 50 e 100 por cento'],
-['Geometria plana',6,'Triângulos e quadriláteros; Perímetro; Área do quadrado, retângulo e triângulo'],
-['Volume inicial',3,'Cubo e paralelepípedo contando cubinhos'],
-['Plano cartesiano inicial',3,'Par ordenado; Localizar ponto na malha quadriculada'],
-['Estatística e probabilidade',4,'Média inicial; Gráfico de setores; Chance em fração e porcentagem']]},
-{ano:'6º ano Fundamental',modulos:[
-['Números naturais',4,'Valor posicional; Reta numérica; Comparação; Arredondamento'],
-['Operações fundamentais',6,'Quatro operações; Prova real; Problemas com dinheiro'],
-['Expressões numéricas',3,'Ordem das operações; Parênteses, colchetes e chaves'],
-['Potenciação e raiz quadrada',4,'Base e expoente; Quadrados perfeitos; Raiz exata'],
-['Múltiplos e divisores',5,'Divisibilidade; Números primos; MMC e MDC'],
-['Frações',7,'Equivalentes; Simplificação; Soma, subtração, multiplicação e divisão; Fração de quantidade'],
-['Números decimais',5,'Leitura e comparação; Quatro operações com decimais'],
-['Geometria inicial',5,'Ângulos; Polígonos; Perímetro; Área do quadrado e retângulo'],
-['Medidas e gráficos',4,'Compr
+<img id="fotoPerfil" alt="Foto de perfil">
+<h2 id="nomeAluno" style="text-align:center"></h2>
+<p style="text-align:center">⭐ Pontos: <b id="pontos">0</b> 🏅 Medalha: <b id="medalha">Nenhuma ainda</b></p>
+<label>Foto de perfil (opcional): <input type="file" accept="image/*" onchange="trocarFoto(event)"></label>
+<button onclick="recompensaDiaria()">🎁 Recompensa diária</button>
+<button class="sec" onclick="sair()">Sair</button>
+<p id="msgPerfil"></p>
+</section>
+<section class="hero">
+<h1>Matemática sem mistério.</h1>
+<p>Escolha seu ano e siga as aulas na ordem, do 1º ano até o ENEM.</p>
+<div style="max-width:500px;margin:20px auto">
+<p>Seu progresso geral: <b id="porcentagem">0%</b></p>
+<div class="barra"><div class="progresso" id="progresso"></div></div>
+</div>
+</section>
+<nav id="anos"></nav>
+<main id="modulos"></main>
+<section id="aula">
+<p id="aulaAno" style="color:#1865f2;font-weight:bold"></p>
+<h2 id="aulaTitulo"></h2>
+<p id="aulaInfo"></p>
+<h3>Nesta aula você vai aprender:</h3>
+<ul id="aulaTopicos"></ul>
+<div id="aulaExtra"></div>
+<button onclick="concluir()">✅ Concluir módulo e ganhar pontos</button>
+<p id="msgAula"></p>
+</section>
+<script src="anos1.js"></script>
+<script src="anos2.js"></script>
+<script src="app.js"></script>
+<script src="conta.js"></script>
+</body>
+</html>

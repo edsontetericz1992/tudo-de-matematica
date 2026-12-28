@@ -3,52 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tudo de Matematica</title>
+<title>Tudo de Matemática</title>
 <style>
 *{font-family:Arial,sans-serif;box-sizing:border-box}
 body{margin:0;background:#f7f8fa;color:#21242c}
-header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;flex-wrap:wrap;gap:10px}
-.logo{font-size:22px;font-weight:bold;color:#1865f2}
-main{max-width:1000px;margin:auto;padding:20px}
-.card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:20px;margin:16px 0}
-input{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;margin:6px 0}
+main{max-width:900px;margin:auto;padding:20px}
+h1{text-align:center}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
-.ano{background:#fff;color:#21242c;border:1px solid #e2e5ea;border-radius:12px;padding:16px;margin:6px;width:calc(50% - 16px);text-align:left}
-progress{width:100%;height:22px}
-@media(max-width:650px){.ano{width:100%}}
+input{padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px;margin:4px;max-width:90%}
+.conta{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:16px;margin:16px 0;text-align:center}
+.balao{background:#25d366;border-radius:32px;padding:22px 18px;margin:22px 0;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.balao .nome{background:#fff;border-radius:999px;padding:14px 20px;text-align:center;font-size:22px;font-weight:bold;margin-bottom:16px}
+.balao .linha{display:flex;gap:12px}
+.balao .mini{flex:1;background:#fff;border-radius:999px;padding:12px 8px;text-align:center;font-weight:bold}
+.balao .mini span{display:block;font-size:20px;margin-top:2px}
+.barra{background:rgba(255,255,255,.55);border-radius:999px;height:14px;margin-top:16px;overflow:hidden}
+.barra div{background:#075e54;height:100%;border-radius:999px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Tudo de Matematica</div>
-<div><span id="infoUsuario">Entre pra salvar seu progresso</span>
-<button id="btnSair" class="sec" style="display:none" onclick="sair()">Sair</button></div>
-</header>
 <main>
-<h1 style="text-align:center">Matematica pra todos, do 1 ano ao 3 do Ensino Medio</h1>
-<p style="text-align:center">Escolha seu ano e comece a estudar de graca.</p>
-<section class="card">
-<h2>⭐ <span id="pontos">0</span> pontos</h2>
-<progress id="progresso" value="0" max="100"></progress>
-<p id="progressoTexto">Entre pra ver seu progresso</p>
-</section>
-<section class="card" id="camposLogin">
-<h2>Entrar ou criar conta</h2>
-<input id="email" type="email" placeholder="Seu e-mail">
-<input id="senha" type="password" placeholder="Sua senha">
-<button onclick="entrar()">Entrar</button>
-<button class="sec" onclick="cadastrar()">Criar conta</button>
-</section>
-<section class="card">
-<h2>Escolha seu ano</h2>
+<h1>📐 Tudo de Matemática</h1>
+<div class="conta" id="conta">Carregando conta...</div>
 <div id="anos"></div>
-</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=14"></script>
-<script src="anos1.js?v=14"></script>
-<script src="anos2.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="config.js?v=18"></script>
+<script src="anos1.js?v=18"></script>
+<script src="anos2.js?v=18"></script>
+<script src="exercicios1.js?v=18"></script>
+<script src="exercicios2.js?v=18"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
+function montarAnos(){
+const respostas=lerRespostas();
+let html='';
+ANOS.forEach(function(anoObj,i){
+const ano=anoObj.ano;
+let total=0,respondidas=0,acertos=0;
+Object.keys(EXERCICIOS).forEach(function(chave){
+if(chave.indexOf(ano+'|')===0){
+total+=EXERCICIOS[chave].length;
+const salvas=respostas[chave]||{};
+Object.keys(salvas).forEach(function(k){
+respondidas++;
+if(salvas[k].acertou)acertos++;
+});
+}
+});
+const progresso=total?Math.round(respondidas/total*100):0;
+const pontuacao=acertos*10;
+html+='<div class="balao" onclick="abrirAno('+i+')">'
++'<div class="nome">'+ano+'</div>'
++'<div class="linha">'
++'<div class="mini">Progresso<span>'+progresso+'%</span></div>'
++'<div class="mini">Pontuação<span>'+pontuacao+' pts</span></div>'
++'</div>'
++'<div class="barra"><div style="width:'+progresso+'%"></div></div>'
++'</div>';
+});
+document.getElementById('anos').innerHTML=html;
+}
+function abrirAno(i){location.href='ano.html?v=18&ano='+i;}
+async function mostrarConta(){
+const {data:{user}}=await db.auth.getUser();
+const el=document.getElementById('conta');
+if(user){
+el.innerHTML='👋 Olá, <b>'+user.email+'</b> <button class="sec" onclick="sair()">Sair</button>';
+}else{
+el.innerHTML='<input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><br>'
++'<button onclick="entrar()">Entrar</button><button class="sec" onclick="cadastrar()">Criar conta</button><p id="avisoConta"></p>';
+}
+}
+async function entrar(){
+const email=document.getElementById('email').value;
+const senha=document.getElementById('senha').value;
+const {error}=await db.auth.signInWithPassword({email:email,password:senha});
+if(error)document.getElementById('avisoConta').textContent='❌ '+error.message;
+else mostrarConta();
+}
+async function cadastrar(){
+const email=document.getElementById('email').value;
+const senha=document.getElementById('senha').value;
+const {error}=await db.auth.signUp({email:email,password:senha});
+document.getElementById('avisoConta').textContent=error?('❌ '+error.message):'✅ Conta criada! Agora toca em Entrar.';
+}
+async function sair(){await db.auth.signOut();mostrarConta();}
+montarAnos();
+mostrarConta();
+</script>
 </body>
 </html>

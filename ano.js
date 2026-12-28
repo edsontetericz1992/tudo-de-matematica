@@ -1,8 +1,8 @@
 const params=new URLSearchParams(location.search);
 const anoIdx=Number(params.get('ano')||0);
 const ano=ANOS[anoIdx];
-function voltar(){location.href='index.html';}
-function abrirModulo(i){location.href='aula.html?ano='+anoIdx+'&modulo='+i;}
+function voltar(){location.href='index.html?v=16';}
+function abrirModulo(i){location.href='aula.html?v=16&ano='+anoIdx+'&modulo='+i;}
 document.getElementById('tituloAno').textContent=ano.ano;
 let feitos=[];
 try{

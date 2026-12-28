@@ -15,32 +15,41 @@ button.sec{background:#eef4ff;color:#1865f2}
 </head>
 <body>
 <main>
-<button class="sec" onclick="location.href='index.html'">← Voltar</button>
+<button class="sec" onclick="voltar()">← Voltar pros módulos</button>
 <div class="card">
 <h1 id="titulo">Carregando...</h1>
 <div id="conteudo"></div>
 </div>
-<button id="btnConcluir" onclick="concluir()">✅ Concluir aula (+10 pontos)</button>
+<button onclick="concluir()">✅ Concluir módulo e ganhar 20 pontos</button>
 <p id="aviso"></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=15"></script>
-<script src="anos1.js?v=15"></script>
-<script src="anos2.js?v=15"></script>
-<script src="conteudo1.js?v=15"></script>
-<script src="conteudo2.js?v=15"></script>
+<script src="config.js?v=16"></script>
+<script src="anos1.js?v=16"></script>
+<script src="anos2.js?v=16"></script>
+<script src="conteudo1.js?v=16"></script>
+<script src="conteudo2.js?v=16"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const p=new URLSearchParams(location.search);
-const ano=p.get('ano'),modulo=p.get('modulo');
+const anoIdx=Number(p.get('ano')||0);
+const modIdx=Number(p.get('modulo')||0);
+const anoObj=ANOS[anoIdx];
+const ano=anoObj.ano;
+const modulo=anoObj.modulos[modIdx][0];
 document.getElementById('titulo').textContent=modulo+' • '+ano;
 const texto=CONTEUDO[ano+'|'+modulo];
 document.getElementById('conteudo').innerHTML=texto||'<p>🚧 Aula em construcao, volta logo!</p>';
+function voltar(){location.href='ano.html?v=16&ano='+anoIdx;}
 async function concluir(){
+const id=ano+'|'+modulo;
+let feitos=[];
+try{feitos=JSON.parse(localStorage.getItem('modulosFeitos_geral')||'[]');}catch(e){}
+if(!feitos.includes(id)){feitos.push(id);localStorage.setItem('modulosFeitos_geral',JSON.stringify(feitos));}
 const {data:{user}}=await db.auth.getUser();
-if(!user){document.getElementById('aviso').textContent='Entre na pagina inicial pra salvar seu progresso.';return;}
-await db.from('progresso').upsert({user_id:user.id,ano:ano,modulo:modulo,pontos:10},{onConflict:'user_id,ano,modulo'});
-document.getElementById('aviso').textContent='🎉 Aula concluida! +10 pontos';
+if(!user){document.getElementById('aviso').textContent='🎉 Modulo concluido! Entre na pagina inicial pra salvar os pontos na sua conta.';return;}
+await db.from('progresso').upsert({user_id:user.id,ano:ano,modulo:modulo,pontos:20},{onConflict:'user_id,ano,modulo'});
+document.getElementById('aviso').textContent='🎉 Modulo concluido! +20 pontos';
 }
 </script>
 </body>

@@ -4,90 +4,155 @@ const EXERCICIOS={
 {p:'Quantos gatos? 🐱🐱🐱🐱🐱🐱🐱',r:['7'],e:'São 7 gatos.'},
 {p:'Qual número vem depois do 19?',r:['20'],e:'19 mais 1 é 20.'},
 {p:'Qual número vem depois do 99?',r:['100'],e:'Depois do 99 vem o 100, o cem.'},
-{p:'Quantas bolas? ⚽⚽⚽⚽⚽⚽⚽⚽',r:['8'],e:'São 8 bolas.'}
+{p:'Quantas bolas? ⚽⚽⚽⚽⚽⚽⚽⚽',r:['8'],e:'São 8 bolas.'},
+{p:'Quantos peixes? 🐟🐟🐟🐟🐟🐟',r:['6'],e:'São 6 peixes.'},
+{p:'Qual número vem depois do 29?',r:['30'],e:'29 mais 1 é 30.'},
+{p:'Qual número vem antes do 50?',r:['49'],e:'Antes do 50 vem o 49.'},
+{p:'Quantas estrelas? ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐',r:['10'],e:'São 10 estrelas.'},
+{p:'Como se lê o número 100? Digite: cem ou mil',r:['cem'],e:'100 se lê cem.'}
 ],
 '1º ano Fundamental|Maior, menor e igual':[
 {p:'Qual é maior: 8 ou 6? Digite o número maior.',r:['8'],e:'8 é maior que 6.'},
 {p:'Complete com >, < ou = : 4 __ 9',r:['<'],e:'4 é menor que 9, então usamos <.'},
 {p:'Complete com >, < ou = : 10 __ 10',r:['='],e:'São iguais, usamos =.'},
 {p:'Complete com >, < ou = : 7 __ 3',r:['>'],e:'7 é maior que 3, usamos >.'},
-{p:'Dos números 3, 10, 7 e 1, qual é o maior?',r:['10'],e:'10 é o maior de todos.'}
+{p:'Dos números 3, 10, 7 e 1, qual é o maior?',r:['10'],e:'10 é o maior de todos.'},
+{p:'Dos números 5, 2, 9 e 4, qual é o menor?',r:['2'],e:'2 é o menor de todos.'},
+{p:'Complete com >, < ou = : 15 __ 12',r:['>'],e:'15 é maior que 12.'},
+{p:'Complete com >, < ou = : 20 __ 30',r:['<'],e:'20 é menor que 30.'},
+{p:'Qual é menor: 11 ou 19? Digite o número menor.',r:['11'],e:'11 é menor que 19.'},
+{p:'Complete com >, < ou = : 6 __ 6',r:['='],e:'São iguais.'}
 ],
 '1º ano Fundamental|Antecessor e sucessor':[
 {p:'Qual número vem depois do 8?',r:['9'],e:'Depois do 8 vem o 9.'},
 {p:'Qual número vem antes do 10?',r:['9'],e:'Antes do 10 vem o 9.'},
 {p:'Complete: 6, 7, __, 9, 10. Qual número falta?',r:['8'],e:'A fila é 6, 7, 8, 9, 10.'},
 {p:'Qual é o sucessor do 14?',r:['15'],e:'Sucessor é o que vem depois: 15.'},
-{p:'Qual é o antecessor do 20?',r:['19'],e:'Antecessor é o que vem antes: 19.'}
+{p:'Qual é o antecessor do 20?',r:['19'],e:'Antecessor é o que vem antes: 19.'},
+{p:'Qual é o sucessor do 39?',r:['40'],e:'Depois do 39 vem o 40.'},
+{p:'Qual é o antecessor do 31?',r:['30'],e:'Antes do 31 vem o 30.'},
+{p:'Complete: 21, 22, 23, __, 25. Qual número falta?',r:['24'],e:'Falta o 24.'},
+{p:'Qual número vem depois do 59?',r:['60'],e:'Depois do 59 vem o 60.'},
+{p:'Qual número vem antes do 100?',r:['99'],e:'Antes do 100 vem o 99.'}
 ],
 '1º ano Fundamental|Dezena e unidade':[
 {p:'Quantas dezenas tem o número 34?',r:['3'],e:'34 = 30 + 4, são 3 dezenas.'},
 {p:'Quantas unidades tem o número 34?',r:['4'],e:'O último algarismo é a unidade: 4.'},
 {p:'2 dezenas e 5 unidades formam qual número?',r:['25'],e:'20 + 5 = 25.'},
 {p:'Quantas unidades tem 1 dezena?',r:['10'],e:'1 dezena são 10 unidades.'},
-{p:'Quantas dezenas tem o número 60?',r:['6'],e:'60 são 6 dezenas certinhas.'}
+{p:'Quantas dezenas tem o número 60?',r:['6'],e:'60 são 6 dezenas certinhas.'},
+{p:'Quantas dezenas tem o número 47?',r:['4'],e:'47 = 40 + 7, são 4 dezenas.'},
+{p:'Quantas unidades tem o número 47?',r:['7'],e:'A unidade é 7.'},
+{p:'5 dezenas e 1 unidade formam qual número?',r:['51'],e:'50 + 1 = 51.'},
+{p:'Quantas dezenas tem o número 90?',r:['9'],e:'90 são 9 dezenas.'},
+{p:'3 dezenas formam quantas unidades?',r:['30'],e:'3 dezenas são 30 unidades.'}
 ],
 '1º ano Fundamental|Adição: juntando':[
 {p:'Quanto é 3 + 2?',r:['5'],e:'3 mais 2 é 5.'},
 {p:'Quanto é 6 + 4?',r:['10'],e:'6 mais 4 completa 10.'},
 {p:'Ana tinha 5 lápis e ganhou 3. Com quantos ficou?',r:['8'],e:'5 + 3 = 8 lápis.'},
 {p:'Quanto é 9 + 1?',r:['10'],e:'9 mais 1 é 10.'},
-{p:'Quanto é 12 + 5?',r:['17'],e:'12 + 5 = 17.'}
+{p:'Quanto é 12 + 5?',r:['17'],e:'12 + 5 = 17.'},
+{p:'Quanto é 7 + 3?',r:['10'],e:'7 mais 3 completa 10.'},
+{p:'Quanto é 4 + 4?',r:['8'],e:'4 + 4 = 8.'},
+{p:'Quanto é 15 + 4?',r:['19'],e:'15 + 4 = 19.'},
+{p:'Quanto é 20 + 10?',r:['30'],e:'20 + 10 = 30.'},
+{p:'João tinha 8 figurinhas e ganhou 2. Ficou com quantas?',r:['10'],e:'8 + 2 = 10 figurinhas.'}
 ],
 '1º ano Fundamental|Subtração: tirando':[
 {p:'Quanto é 6 − 2?',r:['4'],e:'6 menos 2 é 4.'},
 {p:'Quanto é 10 − 3?',r:['7'],e:'10 menos 3 é 7.'},
 {p:'Pedro tinha 8 balas e comeu 3. Sobraram quantas?',r:['5'],e:'8 − 3 = 5 balas.'},
 {p:'Quanto é 9 − 9?',r:['0'],e:'Tirou tudo, sobrou 0.'},
-{p:'Quanto é 15 − 5?',r:['10'],e:'15 − 5 = 10.'}
+{p:'Quanto é 15 − 5?',r:['10'],e:'15 − 5 = 10.'},
+{p:'Quanto é 7 − 4?',r:['3'],e:'7 − 4 = 3.'},
+{p:'Quanto é 12 − 2?',r:['10'],e:'12 − 2 = 10.'},
+{p:'Quanto é 20 − 10?',r:['10'],e:'20 − 10 = 10.'},
+{p:'Quanto é 18 − 8?',r:['10'],e:'18 − 8 = 10.'},
+{p:'Maria tinha 9 flores e deu 4. Sobraram quantas?',r:['5'],e:'9 − 4 = 5 flores.'}
 ],
 '1º ano Fundamental|Problemas de juntar e tirar':[
 {p:'Tinha 5 passarinhos e chegaram 3. Quantos ficaram?',r:['8'],e:'Juntou: 5 + 3 = 8.'},
 {p:'Tinha 10 maçãs e tirei 4. Sobraram quantas?',r:['6'],e:'Tirou: 10 − 4 = 6.'},
 {p:'Você tem 7 balas. Quantas faltam pra chegar em 10?',r:['3'],e:'7 + 3 = 10, faltam 3.'},
 {p:'Na caixa tinha 12 ovos, quebraram 2. Restaram quantos?',r:['10'],e:'12 − 2 = 10 ovos.'},
-{p:'Maria fez 4 desenhos e depois mais 4. Fez quantos ao todo?',r:['8'],e:'4 + 4 = 8 desenhos.'}
+{p:'Maria fez 4 desenhos e depois mais 4. Fez quantos ao todo?',r:['8'],e:'4 + 4 = 8 desenhos.'},
+{p:'Tinha 6 crianças no parque e chegaram 4. Quantas ficaram?',r:['10'],e:'6 + 4 = 10 crianças.'},
+{p:'Você tem 9 reais e gasta 5. Sobram quantos?',r:['4'],e:'9 − 5 = 4 reais.'},
+{p:'Faltam quantas páginas pra terminar um livro de 20, se já leu 10?',r:['10'],e:'20 − 10 = 10 páginas.'},
+{p:'Um ônibus tinha 15 pessoas e desceram 5. Sobraram quantas?',r:['10'],e:'15 − 5 = 10 pessoas.'},
+{p:'Ana colheu 7 morangos e depois mais 3. Colheu quantos?',r:['10'],e:'7 + 3 = 10 morangos.'}
 ],
 '1º ano Fundamental|Formas geométricas':[
 {p:'Quantos lados tem um triângulo?',r:['3'],e:'Triângulo tem 3 lados.'},
 {p:'Quantos lados tem um quadrado?',r:['4'],e:'Quadrado tem 4 lados iguais.'},
 {p:'Qual forma é redonda e não tem lados? Digite: círculo ou quadrado',r:['círculo','circulo'],e:'O círculo é redondo.'},
 {p:'A roda da bicicleta lembra qual forma? Digite: círculo ou triângulo',r:['círculo','circulo'],e:'A roda é um círculo.'},
-{p:'Quantos lados tem um retângulo?',r:['4'],e:'Retângulo também tem 4 lados.'}
+{p:'Quantos lados tem um retângulo?',r:['4'],e:'Retângulo também tem 4 lados.'},
+{p:'Quantos cantos tem um quadrado?',r:['4'],e:'Quadrado tem 4 cantos.'},
+{p:'Quantos cantos tem um triângulo?',r:['3'],e:'Triângulo tem 3 cantos.'},
+{p:'A porta da sala lembra qual forma? Digite: retângulo ou círculo',r:['retângulo','retangulo'],e:'A porta é um retângulo.'},
+{p:'A fatia de pizza lembra qual forma? Digite: triângulo ou quadrado',r:['triângulo','triangulo'],e:'A fatia lembra um triângulo.'},
+{p:'Quantos lados tem um círculo?',r:['0'],e:'Círculo não tem lados, é redondo.'}
 ],
 '1º ano Fundamental|Posição':[
 {p:'O livro está em cima da mesa. O gato está embaixo. Quem está em cima? Digite: livro ou gato',r:['livro'],e:'O livro está em cima.'},
 {p:'O peixe está dentro do aquário ou fora? Digite: dentro ou fora',r:['dentro'],e:'O peixe vive dentro do aquário.'},
 {p:'Na fila, quem vem primeiro está na frente ou atrás? Digite: frente ou atrás',r:['frente','na frente'],e:'O primeiro fica na frente.'},
 {p:'Você escreve com a mão direita ou esquerda? Não tem resposta errada, digite: direita ou esquerda',r:['direita','esquerda'],e:'Cada um tem seu lado preferido.'},
-{p:'O sol fica em cima ou embaixo no céu? Digite: cima ou baixo',r:['cima','em cima'],e:'O sol fica em cima, no céu.'}
+{p:'O sol fica em cima ou embaixo no céu? Digite: cima ou baixo',r:['cima','em cima'],e:'O sol fica em cima, no céu.'},
+{p:'O passarinho voa em cima ou embaixo da árvore? Digite: cima ou baixo',r:['cima','em cima'],e:'Ele voa em cima.'},
+{p:'A meia vai dentro ou fora do sapato? Digite: dentro ou fora',r:['dentro'],e:'A meia vai dentro do sapato.'},
+{p:'Na fila, quem vem por último está na frente ou atrás? Digite: frente ou atrás',r:['atrás','atras'],e:'O último fica atrás.'},
+{p:'O telhado fica em cima ou embaixo da casa? Digite: cima ou baixo',r:['cima','em cima'],e:'O telhado fica em cima.'},
+{p:'O cachorro está fora de casa, no quintal. Ele está dentro ou fora? Digite a palavra.',r:['fora'],e:'Ele está fora.'}
 ],
 '1º ano Fundamental|Medidas no dia a dia':[
 {p:'Com o que medimos o comprimento: régua ou balança? Digite a palavra.',r:['régua','regua'],e:'Comprimento medimos com régua.'},
 {p:'Com o que pesamos as pessoas: régua ou balança? Digite a palavra.',r:['balança','balanca'],e:'Peso medimos com balança.'},
 {p:'O que guarda mais água: copo ou garrafa de 1 litro? Digite a palavra.',r:['garrafa'],e:'A garrafa de 1 litro guarda mais.'},
 {p:'Quem é mais pesado: um elefante ou um gato? Digite a palavra.',r:['elefante'],e:'O elefante é bem mais pesado.'},
-{p:'Quem é mais alto: uma girafa ou um cachorro? Digite a palavra.',r:['girafa'],e:'A girafa é mais alta.'}
+{p:'Quem é mais alto: uma girafa ou um cachorro? Digite a palavra.',r:['girafa'],e:'A girafa é mais alta.'},
+{p:'O que é mais comprido: um lápis ou uma régua de 30 centímetros? Digite a palavra.',r:['régua','regua'],e:'A régua de 30 cm é mais comprida.'},
+{p:'Quem é mais leve: uma pena ou um tijolo? Digite a palavra.',r:['pena'],e:'A pena é bem leve.'},
+{p:'Um balde guarda mais ou menos água que um copo? Digite: mais ou menos',r:['mais'],e:'O balde guarda mais.'},
+{p:'Com o que medimos a febre: termômetro ou régua? Digite a palavra.',r:['termômetro','termometro'],e:'Febre medimos com termômetro.'},
+{p:'Quem corre mais rápido: uma tartaruga ou um coelho? Digite a palavra.',r:['coelho'],e:'O coelho corre mais rápido.'}
 ],
 '1º ano Fundamental|Calendário e tempo':[
 {p:'Quantos dias tem uma semana?',r:['7'],e:'A semana tem 7 dias.'},
 {p:'Quantos meses tem um ano?',r:['12'],e:'O ano tem 12 meses.'},
 {p:'Se hoje é segunda, amanhã é qual dia? Digite o dia.',r:['terça','terca','terça-feira'],e:'Depois de segunda vem terça.'},
 {p:'Qual é o primeiro mês do ano? Digite o mês.',r:['janeiro'],e:'O ano começa em janeiro.'},
-{p:'Qual é o último mês do ano? Digite o mês.',r:['dezembro'],e:'O ano termina em dezembro.'}
+{p:'Qual é o último mês do ano? Digite o mês.',r:['dezembro'],e:'O ano termina em dezembro.'},
+{p:'Se hoje é sexta, amanhã é qual dia? Digite o dia.',r:['sábado','sabado'],e:'Depois de sexta vem sábado.'},
+{p:'Qual mês vem depois de janeiro? Digite o mês.',r:['fevereiro'],e:'Depois de janeiro vem fevereiro.'},
+{p:'Quantos dias tem o fim de semana: sábado e domingo?',r:['2'],e:'São 2 dias.'},
+{p:'Se ontem foi quarta, hoje é qual dia? Digite o dia.',r:['quinta','quinta-feira'],e:'Depois de quarta vem quinta.'},
+{p:'O Natal é em qual mês? Digite o mês.',r:['dezembro'],e:'Natal é em dezembro.'}
 ],
 '1º ano Fundamental|Dinheiro':[
 {p:'Duas moedas de 50 centavos valem quantos reais?',r:['1'],e:'50 + 50 = 100 centavos = 1 real.'},
 {p:'Quantas moedas de 25 centavos formam 1 real?',r:['4'],e:'25 + 25 + 25 + 25 = 100 centavos.'},
 {p:'Você tem 5 reais e gasta 2. Sobram quantos reais?',r:['3'],e:'5 − 2 = 3 reais.'},
 {p:'Um doce custa 1 real. Você pagou com 2 reais. Qual é o troco em reais?',r:['1'],e:'2 − 1 = 1 real de troco.'},
-{p:'Qual vale mais: 10 centavos ou 50 centavos? Digite o número.',r:['50'],e:'50 centavos vale mais.'}
+{p:'Qual vale mais: 10 centavos ou 50 centavos? Digite o número.',r:['50'],e:'50 centavos vale mais.'},
+{p:'Você tem 10 reais e compra um brinquedo de 7. Qual é o troco?',r:['3'],e:'10 − 7 = 3 reais.'},
+{p:'Duas moedas de 1 real valem quantos reais?',r:['2'],e:'1 + 1 = 2 reais.'},
+{p:'Um lápis custa 2 reais e uma borracha 1 real. Quanto dá os dois?',r:['3'],e:'2 + 1 = 3 reais.'},
+{p:'Qual vale mais: 2 reais ou 5 reais? Digite o número.',r:['5'],e:'5 reais vale mais.'},
+{p:'Você juntou 4 moedas de 1 real. Tem quantos reais?',r:['4'],e:'São 4 reais.'}
 ],
 '1º ano Fundamental|Gráficos e tabelas':[
 {p:'Na votação, maçã teve 5 votos e banana 3. Quem venceu? Digite a fruta.',r:['maçã','maca'],e:'5 é maior que 3, venceu a maçã.'},
 {p:'Quantos votos a maçã teve a mais que a banana, se foi 5 contra 3?',r:['2'],e:'5 − 3 = 2 votos a mais.'},
 {p:'Num gráfico, a barra maior significa maior ou menor quantidade? Digite a palavra.',r:['maior'],e:'Barra maior, quantidade maior.'},
 {p:'Turma A tem 10 alunos e turma B tem 8. Qual turma tem mais? Digite A ou B.',r:['a','A'],e:'10 é maior que 8, turma A.'},
-{p:'Se segunda choveu e terça fez sol, quantos dias de sol foram?',r:['1'],e:'Só a terça, 1 dia de sol.'}
+{p:'Se segunda choveu e terça fez sol, quantos dias de sol foram?',r:['1'],e:'Só a terça, 1 dia de sol.'},
+{p:'Futebol teve 8 votos e vôlei 6. Quem venceu? Digite o esporte.',r:['futebol'],e:'8 é maior que 6.'},
+{p:'Quantos votos o futebol teve a mais, se foi 8 contra 6?',r:['2'],e:'8 − 6 = 2 votos a mais.'},
+{p:'Numa tabela, azul tem 7 e vermelho tem 7. Empatou? Digite: sim ou não',r:['sim'],e:'7 é igual a 7, empatou.'},
+{p:'Segunda vendeu 4 picolés e terça vendeu 9. Qual dia vendeu mais? Digite o dia.',r:['terça','terca'],e:'9 é maior que 4.'},
+{p:'Quantos picolés vendeu nos dois dias, 4 mais 9?',r:['13'],e:'4 + 9 = 13 picolés.'}
 ]
 };

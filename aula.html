@@ -29,10 +29,10 @@ body.noturno .exercicio{background:#232c52;color:#e8eaf2}
 <h1 id="titulo">Carregando...</h1>
 <div id="conteudo"></div>
 </main>
-<script src="anos1.js?v=34"></script>
-<script src="anos2.js?v=34"></script>
-<script src="exercicios1.js?v=34"></script>
-<script src="exercicios2.js?v=34"></script>
+<script src="anos1.js?v=36"></script>
+<script src="anos2.js?v=36"></script>
+<script src="exercicios1.js?v=36"></script>
+<script src="exercicios2.js?v=36"></script>
 <script>
 if(localStorage.getItem('modoNoturno')==='sim')document.body.classList.add('noturno');
 const EXPLICACOES={
@@ -55,7 +55,7 @@ const indiceAno=parseInt(parametros.get('ano')||'0',10);
 const indiceModulo=parseInt(parametros.get('modulo')||'0',10);
 const anoObj=ANOS[indiceAno];
 const modulo=anoObj?anoObj.modulos[indiceModulo]:null;
-document.getElementById('voltar').onclick=function(){location.href='ano.html?v=34&ano='+indiceAno;};
+document.getElementById('voltar').onclick=function(){location.href='ano.html?v=36&ano='+indiceAno;};
 function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
 function normalizar(texto){
 return texto.toString().trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -66,6 +66,7 @@ document.getElementById('titulo').textContent=modulo[0];
 const chave=anoObj.ano+'|'+modulo[0];
 const topicos=modulo[2].split(';');
 const explicacao=EXPLICACOES[chave];
+const salvas=lerRespostas()[chave]||{};
 let html='<div class="cartao"><h2>📚 Aula</h2>';
 if(explicacao)html+='<p>'+explicacao+'</p>';
 topicos.forEach(function(topico,j){
@@ -78,10 +79,13 @@ const exercicios=EXERCICIOS[chave]||[];
 if(exercicios.length){
 html+='<div class="cartao"><h2>✏️ Exercícios</h2>';
 exercicios.forEach(function(ex,j){
+const salva=salvas[j];
+const valor=salva&&salva.digitado?salva.digitado:'';
+const feedback=salva?((salva.acertou?'✅ Acertou! ':'❌ Não foi dessa vez. ')+ex.e):'';
 html+='<div class="exercicio"><b>'+(j+1)+'.</b> '+ex.p+'<br>'
-+'<input id="resposta-'+j+'" placeholder="Sua resposta">'
++'<input id="resposta-'+j+'" placeholder="Sua resposta" value="'+valor.replace(/"/g,'&quot;')+'">'
 +'<button onclick="corrigir('+j+')">Responder</button>'
-+'<div class="feedback" id="feedback-'+j+'"></div></div>';
++'<div class="feedback" id="feedback-'+j+'">'+feedback+'</div></div>';
 });
 html+='</div>';
 }else{
@@ -96,7 +100,7 @@ const digitado=document.getElementById('resposta-'+j).value;
 const acertou=ex.r.some(function(r){return normalizar(r)===normalizar(digitado);});
 const respostas=lerRespostas();
 if(!respostas[chave])respostas[chave]={};
-respostas[chave][j]={acertou:acertou};
+respostas[chave][j]={acertou:acertou,digitado:digitado};
 localStorage.setItem('respostas',JSON.stringify(respostas));
 document.getElementById('feedback-'+j).textContent=(acertou?'✅ Acertou! ':'❌ Não foi dessa vez. ')+ex.e;
 }

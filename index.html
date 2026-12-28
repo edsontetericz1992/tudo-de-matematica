@@ -56,11 +56,11 @@ body.noturno #painelConfig .caixa{background:#1c2342;color:#e8eaf2}
 </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=21"></script>
-<script src="anos1.js?v=21"></script>
-<script src="anos2.js?v=21"></script>
-<script src="exercicios1.js?v=21"></script>
-<script src="exercicios2.js?v=21"></script>
+<script src="config.js?v=22"></script>
+<script src="anos1.js?v=22"></script>
+<script src="anos2.js?v=22"></script>
+<script src="exercicios1.js?v=22"></script>
+<script src="exercicios2.js?v=22"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 if(localStorage.getItem('modoNoturno')==='sim')document.body.classList.add('noturno');
@@ -96,7 +96,7 @@ html+='<div class="balao" onclick="abrirAno('+i+')">'
 });
 document.getElementById('anos').innerHTML=html;
 }
-function abrirAno(i){location.href='ano.html?v=21&ano='+i;}
+function abrirAno(i){location.href='ano.html?v=22&ano='+i;}
 function abrirConfig(){
 document.getElementById('configNome').value=localStorage.getItem('nomeUsuario')||'';
 atualizarBotaoNoturno();
@@ -107,7 +107,9 @@ async function salvarNome(){
 const nome=document.getElementById('configNome').value.trim();
 if(!nome)return;
 localStorage.setItem('nomeUsuario',nome);
-await db.auth.updateUser({data:[STRIPPED]
+const dados={};
+dados.nome=nome;
+await db.auth.updateUser({data:dados});
 document.getElementById('avisoConfig').textContent='✅ Nome salvo!';
 mostrarConta();
 }
@@ -150,7 +152,11 @@ async function cadastrar(){
 const nome=document.getElementById('nomeCadastro').value.trim();
 const email=document.getElementById('email').value;
 const senha=document.getElementById('senha').value;
-const {error}=await db.auth.signUp({email:email,password:senha,options:{data:[STRIPPED]
+const dados={};
+dados.nome=nome;
+const opcoes={};
+opcoes.data=dados;
+const {error}=await db.auth.signUp({email:email,password:senha,options:opcoes});
 if(nome)localStorage.setItem('nomeUsuario',nome);
 document.getElementById('avisoConta').textContent=error?('❌ '+error.message):'✅ Conta criada! Agora toca em Entrar.';
 }

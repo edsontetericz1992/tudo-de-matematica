@@ -12,7 +12,6 @@ main{max-width:900px;margin:auto;padding:20px}
 h1{text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25)}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
-input{padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px;margin:4px;max-width:90%}
 #modulos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .modulo{background:linear-gradient(145deg,rgba(140,190,255,.55),rgba(190,160,255,.55));border:1px solid rgba(255,255,255,.5);border-radius:32px;padding:18px 14px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22);color:#21242c;text-align:center}
 body.noturno .modulo{background:linear-gradient(145deg,rgba(40,70,160,.65),rgba(90,50,160,.65));color:#e8eaf2}
@@ -20,49 +19,24 @@ body.noturno .modulo{background:linear-gradient(145deg,rgba(40,70,160,.65),rgba(
 .modulo .nome{background:#e8f1ff;border-radius:999px;padding:12px 10px;font-size:17px;font-weight:bold;margin:10px 0;color:#21242c}
 body.noturno .modulo .nome{background:#232c52;color:#e8eaf2}
 .modulo .info{background:#f1eaff;border-radius:999px;padding:10px 8px;font-weight:bold;color:#21242c;font-size:14px}
-.cartao{background:#eef4ff;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.18);color:#21242c;line-height:1.6}
-body.noturno .cartao{background:#1c2342;color:#e8eaf2}
-.cartao h2{margin-top:0}
-.aula{background:#fff;border-radius:16px;padding:16px;margin:12px 0;color:#21242c}
-body.noturno .aula{background:#232c52;color:#e8eaf2}
-.exercicio{background:#fff;border-radius:16px;padding:16px;margin:12px 0;color:#21242c}
-body.noturno .exercicio{background:#232c52;color:#e8eaf2}
-.feedback{font-weight:bold;margin-top:8px}
 </style>
 </head>
 <body>
 <main>
-<button class="sec" onclick="location.href='index.html?v=32'">⬅ Voltar</button>
+<button class="sec" onclick="location.href='index.html?v=35'">⬅ Voltar</button>
 <h1 id="tituloAno">Carregando...</h1>
 <div id="modulos"></div>
-<div id="detalhe"></div>
 </main>
-<script src="anos1.js?v=32"></script>
-<script src="anos2.js?v=32"></script>
-<script src="exercicios1.js?v=32"></script>
-<script src="exercicios2.js?v=32"></script>
+<script src="anos1.js?v=35"></script>
+<script src="anos2.js?v=35"></script>
+<script src="exercicios1.js?v=35"></script>
+<script src="exercicios2.js?v=35"></script>
 <script>
 if(localStorage.getItem('modoNoturno')==='sim')document.body.classList.add('noturno');
-const EXPLICACOES={
-'1º ano Fundamental|Números de 0 a 100':'Os números servem para contar. Contamos um de cada vez: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10... Depois do 10 vem 11, 12, 13, até chegar no 100, que é o número cem. Para contar objetos, aponte para cada um e fale um número, sem pular nenhum e sem repetir. Exemplo: 🍎🍎🍎🍎 são 4 maçãs.',
-'1º ano Fundamental|Maior, menor e igual':'Para comparar dois números, vemos qual representa mais quantidade. Usamos os sinais: > maior que, < menor que e = igual a. A boquinha do sinal sempre abre para o número maior. Exemplo: 7 > 3, porque 7 é maior que 3. E 5 = 5, porque são iguais.',
-'1º ano Fundamental|Antecessor e sucessor':'Antecessor é o número que vem antes. Sucessor é o número que vem depois. Exemplo: o antecessor de 8 é 7, e o sucessor de 8 é 9. Na fila fica assim: 7, 8, 9. Para achar o sucessor, some 1. Para achar o antecessor, tire 1.',
-'1º ano Fundamental|Dezena e unidade':'Quando juntamos 10 unidades, formamos 1 dezena. Num número de dois algarismos, o primeiro conta as dezenas e o segundo conta as unidades. Exemplo: 23 tem 2 dezenas e 3 unidades, porque 23 = 20 + 3.',
-'1º ano Fundamental|Adição: juntando':'Adicionar é juntar quantidades. Usamos o sinal +. Exemplo: Ana tinha 3 lápis e ganhou 2. Fazemos 3 + 2 = 5. Ana ficou com 5 lápis. Na reta numérica, adicionar é andar para a direita.',
-'1º ano Fundamental|Subtração: tirando':'Subtrair é tirar uma quantidade da outra. Usamos o sinal −. Exemplo: Pedro tinha 6 balas e comeu 2. Fazemos 6 − 2 = 4. Sobraram 4 balas. Na reta numérica, subtrair é andar para a esquerda.',
-'1º ano Fundamental|Problemas de juntar e tirar':'Nos problemas, primeiro descubra o que aconteceu: juntou ou tirou? Se juntou, some. Se tirou, subtraia. Exemplo: tinha 5 passarinhos e chegaram 3. Juntou, então 5 + 3 = 8 passarinhos. Depois confira se a resposta faz sentido.',
-'1º ano Fundamental|Formas geométricas':'As formas ao nosso redor têm nome: o quadrado tem 4 lados iguais, o retângulo tem lados opostos iguais, o triângulo tem 3 lados e o círculo é redondo, sem lados e sem cantos. Exemplo: a roda da bicicleta é um círculo e a porta é um retângulo.',
-'1º ano Fundamental|Posição':'Usamos palavras para dizer onde as coisas estão: esquerda, direita, em cima, embaixo, dentro, fora, na frente e atrás. Exemplo: o livro está em cima da mesa e o gato está embaixo da mesa.',
-'1º ano Fundamental|Medidas no dia a dia':'Medimos o comprimento com régua e fita métrica, o peso com balança, a febre com termômetro e a quantidade de líquido com copos, garrafas e baldes. Exemplo: uma garrafa de 1 litro guarda mais água que um copo.',
-'1º ano Fundamental|Calendário e tempo':'A semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. O ano tem 12 meses, de janeiro a dezembro. Exemplo: se hoje é segunda, amanhã é terça e ontem foi domingo.',
-'1º ano Fundamental|Dinheiro':'Usamos moedas e cédulas para comprar. Temos moedas de 5, 10, 25 e 50 centavos e de 1 real. 100 centavos formam 1 real. Exemplo: duas moedas de 50 centavos juntas valem 1 real. Troco é o dinheiro que volta quando pagamos a mais.',
-'1º ano Fundamental|Gráficos e tabelas':'Gráficos e tabelas organizam informações para a gente enxergar melhor. Num gráfico de barras, a barra maior significa maior quantidade. Exemplo: se a maçã tem 5 votos e a banana tem 3, a maçã foi a mais escolhida.'
-};
 const parametros=new URLSearchParams(location.search);
 const indiceAno=parseInt(parametros.get('ano')||'0',10);
 const anoObj=ANOS[indiceAno];
 document.getElementById('tituloAno').textContent=anoObj?anoObj.ano:'Ano não encontrado';
-function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
 function montarModulos(){
 if(!anoObj)return;
 let html='';
@@ -77,47 +51,8 @@ html+='<div class="modulo" onclick="abrirModulo('+i+')">'
 });
 document.getElementById('modulos').innerHTML=html;
 }
-function normalizar(texto){
-return texto.toString().trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-}
 function abrirModulo(i){
-const modulo=anoObj.modulos[i];
-const chave=anoObj.ano+'|'+modulo[0];
-const topicos=modulo[2].split(';');
-const explicacao=EXPLICACOES[chave];
-let html='<div class="cartao"><h2>'+modulo[0]+'</h2>';
-if(explicacao)html+='<p>'+explicacao+'</p>';
-topicos.forEach(function(topico,j){
-html+='<div class="aula"><b>Aula '+(j+1)+': '+topico.trim()+'</b>';
-if(!explicacao)html+='<p>Nesta aula você vai aprender: '+topico.trim().toLowerCase()+'. Leia com calma, tente fazer um exemplo no caderno e depois resolva os exercícios abaixo.</p>';
-html+='</div>';
-});
-html+='</div>';
-const exercicios=EXERCICIOS[chave]||[];
-if(exercicios.length){
-html+='<div class="cartao"><h2>✏️ Exercícios</h2>';
-exercicios.forEach(function(ex,j){
-html+='<div class="exercicio"><b>'+(j+1)+'.</b> '+ex.p+'<br>'
-+'<input id="resposta-'+j+'" placeholder="Sua resposta">'
-+'<button onclick="corrigir(\''+chave.replace(/'/g,"\\'")+'\','+j+')">Responder</button>'
-+'<div class="feedback" id="feedback-'+j+'"></div></div>';
-});
-html+='</div>';
-}else{
-html+='<div class="cartao">Os exercícios deste módulo ainda estão sendo preparados.</div>';
-}
-document.getElementById('detalhe').innerHTML=html;
-document.getElementById('detalhe').scrollIntoView({behavior:'smooth'});
-}
-function corrigir(chave,j){
-const ex=EXERCICIOS[chave][j];
-const digitado=document.getElementById('resposta-'+j).value;
-const acertou=ex.r.some(function(r){return normalizar(r)===normalizar(digitado);});
-const respostas=lerRespostas();
-if(!respostas[chave])respostas[chave]={};
-respostas[chave][j]={acertou:acertou};
-localStorage.setItem('respostas',JSON.stringify(respostas));
-document.getElementById('feedback-'+j).textContent=(acertou?'✅ Acertou! ':'❌ Não foi dessa vez. ')+ex.e;
+location.href='aula.html?v=35&ano='+indiceAno+'&modulo='+i;
 }
 montarModulos();
 </script>

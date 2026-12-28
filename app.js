@@ -1,32 +1,55 @@
-let usuario=null,anoAtual=Number(new URLSearchParams(location.search).get('ano')||0),moduloAtual=null;
-function chave(n){return n+'_'+(usuario?usuario.id:'visitante');}
-function feitos(){return JSON.parse(localStorage.getItem(chave('modulosFeitos'))||'[]');}
-function totalModulos(){return ANOS.reduce(function(s,a){return s+a.modulos.length;},0);}
-function desenharAnos(){
-document.getElementById('anos').innerHTML=ANOS.map(function(a,i){return '<button class="ano'+(i===anoAtual?' ativo':'')+'" onclick="trocarAno('+i+')">'+a.ano+'</button>';}).join('');
-const pct=Math.round(feitos().length/totalModulos()*100);
-document.getElementById('progresso').style.width=pct+'%';
-document.getElementById('porcentagem').textContent=pct+'%';
+const SUPA=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let usuarioAtual=null;
+async function entrar(){
+const email=document.getElementById('email').value.trim();
+const senha=document.getElementById('senha').value;
+if(!email||!senha){alert('Preencha e-mail e senha.');return;}
+const r=await SUPA.auth.signInWithPassword({email:email,password:senha});
+if(r.error){alert('Não deu pra entrar: '+r.error.message);return;}
+usuarioAtual=r.data.user;
+atualizarLogin();carregarProgresso();
+alert('Bem-vindo de volta!');
 }
-function trocarAno(i){anoAtual=i;desenharAnos();desenharModulos();}
-function desenharModulos(){
-const f=feitos(),a=ANOS[anoAtual];
-document.getElementById('modulos').innerHTML='<h2 style="text-align:center">'+a.ano+'</h2>'+a.modulos.map(function(m,i){
-const id=a.ano+'|'+m[0];
-return '<button class="modulo" onclick="abrirModulo('+i+')"><b>'+(f.includes(id)?'✅ ':'▶ ')+(i+1)+'. '+m[0]+'</b><br><small>'+m[1]+' aulas · '+m[2]+'</small></button>';
+async function cadastrar(){
+const email=document.getElementById('email').value.trim();
+const senha=document.getElementById('senha').value;
+if(!email||senha.length<6){alert('Use e-mail válido e senha com pelo menos 6 caracteres.');return;}
+const r=await SUPA.auth.signUp({email:email,password:senha,options:{emailRedirectTo:location.href}});
+if(r.error){alert('Não deu pra cadastrar: '+r.error.message);return;}
+alert('Conta criada! Se pedirmos, confirme pelo e-mail e depois entre.');
+}
+async function sair(){
+await SUPA.auth.signOut();
+usuarioAtual=null;
+atualizarLogin();carregarProgresso();
+}
+function atualizarLogin(){
+const btn=document.getElementById('btnSair');
+if(btn)btn.style.display=usuarioAtual?'inline-block':'none';
+const campo=document.getElementById('camposLogin');
+if(campo)campo.style.display=usuarioAtual?'none':'block';
+const info=document.getElementById('infoUsuario');
+if(info)info.textContent=usuarioAtual?'Olá, '+usuarioAtual.email:'Entre pra salvar seu progresso';
+}
+async function carregarProgresso(){
+const el=document.getElementById('progressoTexto');
+if(!usuarioAtual){if(el)el.textContent='Entre pra ver seu progresso';return;}
+const r=await SUPA.from('progresso').select('*').eq('user_id',usuarioAtual.id).maybeSingle();
+if(r.data){
+document.getElementById('pontos').textContent=r.data.pontos;
+document.getElementById('progresso').value=r.data.porcentagem;
+if(el)el.textContent=r.data.porcentagem+'% concluído';
+}
+}
+function abrirAno(i){location.href='ano.html?ano='+i;}
+function desenharAnos(){
+document.getElementById('anos').innerHTML=ANOS.map(function(a,i){
+return '<button class="ano" onclick="abrirAno('+i+')">'+a.ano+'</button>';
 }).join('');
 }
-function abrirModulo(i){
-location.href='aula.html?ano='+anoAtual+'&modulo='+i;
-}
-function pegarPontos(){return Number(localStorage.getItem(chave('pontos'))||0);}
-function medalhaDe(p){return p>=1000?'🥇 Ouro':p>=500?'🥈 Prata':p>=200?'🥉 Bronze':p>=50?'⭐ Iniciante':'Nenhuma ainda';}
-function atualizarPerfil(){
-document.getElementById('pontos').textContent=pegarPontos();
-document.getElementById('medalha').textContent=medalhaDe(pegarPontos());
-document.getElementById('areaUsuario').textContent='⭐ '+pegarPontos()+' pontos';
-const foto=localStorage.getItem(chave('foto'));
-if(foto)document.getElementById('fotoPerfil').src=foto;
-}
-function darPontos(q){localStorage.setItem(chave('pontos'),pegarPontos()+q);atualizarPerfil();}
-desenharAnos();desenharModulos();
+(async function(){
+desenharAnos();
+const r=await SUPA.auth.getSession();
+usuarioAtual=r.data.session?r.data.session.user:null;
+atualizarLogin();carregarProgresso();
+})();

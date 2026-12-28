@@ -11,6 +11,11 @@ main{max-width:800px;margin:auto;padding:20px}
 .card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:24px;margin:16px 0;line-height:1.7;font-size:17px}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
+.exercicio{border-top:1px solid #e2e5ea;padding:16px 0}
+.exercicio input{width:180px;max-width:70%;padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px}
+.retorno{margin-top:8px;padding:12px;border-radius:10px;display:none}
+.certo{background:#e6f7e9}
+.errado{background:#fdecec}
 </style>
 </head>
 <body>
@@ -19,16 +24,19 @@ button.sec{background:#eef4ff;color:#1865f2}
 <div class="card">
 <h1 id="titulo">Carregando...</h1>
 <div id="conteudo"></div>
+<div id="exercicios"></div>
 </div>
 <button onclick="concluir()">✅ Concluir módulo e ganhar 20 pontos</button>
 <p id="aviso"></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=16"></script>
-<script src="anos1.js?v=16"></script>
-<script src="anos2.js?v=16"></script>
-<script src="conteudo1.js?v=16"></script>
-<script src="conteudo2.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="anos1.js?v=17"></script>
+<script src="anos2.js?v=17"></script>
+<script src="conteudo1.js?v=17"></script>
+<script src="conteudo2.js?v=17"></script>
+<script src="exercicios1.js?v=17"></script>
+<script src="exercicios2.js?v=17"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const p=new URLSearchParams(location.search);
@@ -37,12 +45,34 @@ const modIdx=Number(p.get('modulo')||0);
 const anoObj=ANOS[anoIdx];
 const ano=anoObj.ano;
 const modulo=anoObj.modulos[modIdx][0];
+const chave=ano+'|'+modulo;
 document.getElementById('titulo').textContent=modulo+' • '+ano;
-const texto=CONTEUDO[ano+'|'+modulo];
-document.getElementById('conteudo').innerHTML=texto||'<p>🚧 Aula em construcao, volta logo!</p>';
-function voltar(){location.href='ano.html?v=16&ano='+anoIdx;}
+let texto=CONTEUDO[chave]||'<p>🚧 Aula em construcao, volta logo!</p>';
+const corte=texto.indexOf('<h3>Exercícios');
+if(corte>=0)texto=texto.substring(0,corte);
+document.getElementById('conteudo').innerHTML=texto;
+const lista=(typeof EXERCICIOS!=='undefined'&&EXERCICIOS[chave])||[];
+if(lista.length){
+let html='<h3>✏️ Exercícios</h3><p>Responda e toque em Verificar. Errar faz parte, a explicação aparece de qualquer jeito.</p>';
+lista.forEach(function(ex,i){
+html+='<div class="exercicio"><p><b>'+(i+1)+')</b> '+ex.p+'</p><input id="resp'+i+'" placeholder="Sua resposta"><button onclick="verificar('+i+')">Verificar</button><div class="retorno" id="ret'+i+'"></div></div>';
+});
+document.getElementById('exercicios').innerHTML=html;
+}
+function normalizar(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'').replace(',','.');}
+function verificar(i){
+const ex=lista[i];
+const digitado=normalizar(document.getElementById('resp'+i).value);
+const ret=document.getElementById('ret'+i);
+ret.style.display='block';
+if(!digitado){ret.className='retorno errado';ret.innerHTML='✍️ Digita uma resposta primeiro, mesmo que seja um chute.';return;}
+const acertou=ex.r.some(function(r){return normalizar(r)===digitado;});
+if(acertou){ret.className='retorno certo';ret.innerHTML='✅ <b>Isso aí, acertou!</b><br>'+ex.e;}
+else{ret.className='retorno errado';ret.innerHTML='❌ <b>Não foi dessa vez.</b> A resposta certa é <b>'+ex.r[0]+'</b>.<br>'+ex.e;}
+}
+function voltar(){location.href='ano.html?v=17&ano='+anoIdx;}
 async function concluir(){
-const id=ano+'|'+modulo;
+const id=chave;
 let feitos=[];
 try{feitos=JSON.parse(localStorage.getItem('modulosFeitos_geral')||'[]');}catch(e){}
 if(!feitos.includes(id)){feitos.push(id);localStorage.setItem('modulosFeitos_geral',JSON.stringify(feitos));}

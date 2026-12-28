@@ -12,11 +12,12 @@ h1{text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25)}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
 input{padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px;margin:4px;max-width:90%}
-.conta{background:#fff;border-radius:16px;padding:16px;margin:16px 0;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.balao{background:linear-gradient(145deg,#0a2a6b,#123a8f);border-radius:32px;padding:22px 18px;margin:22px 0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.balao .nome{background:#fff;border-radius:999px;padding:14px 20px;text-align:center;font-size:22px;font-weight:bold;margin-bottom:16px}
+.conta{background:#eef4ff;border-radius:16px;padding:16px;margin:16px 0;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.balao{background:linear-gradient(145deg,rgba(140,190,255,.55),rgba(190,160,255,.55));border:1px solid rgba(255,255,255,.5);border-radius:32px;padding:22px 18px;margin:22px 0;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.balao .nome{background:#e8f1ff;border-radius:999px;padding:14px 20px;text-align:center;font-size:22px;font-weight:bold;margin-bottom:16px}
 .balao .linha{display:flex;gap:12px}
-.balao .mini{flex:1;background:#fff;border-radius:999px;padding:12px 8px;text-align:center;font-weight:bold}
+.balao .mini{flex:1;background:#f1eaff;border-radius:999px;padding:12px 8px;text-align:center;font-weight:bold}
+.balao .mini:last-child{background:#e6f7ff}
 .balao .mini span{display:block;font-size:20px;margin-top:2px}
 </style>
 </head>
@@ -27,11 +28,11 @@ input{padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px;margi
 <div id="anos"></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=19"></script>
-<script src="anos1.js?v=19"></script>
-<script src="anos2.js?v=19"></script>
-<script src="exercicios1.js?v=19"></script>
-<script src="exercicios2.js?v=19"></script>
+<script src="config.js?v=20"></script>
+<script src="anos1.js?v=20"></script>
+<script src="anos2.js?v=20"></script>
+<script src="exercicios1.js?v=20"></script>
+<script src="exercicios2.js?v=20"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
@@ -63,16 +64,28 @@ html+='<div class="balao" onclick="abrirAno('+i+')">'
 });
 document.getElementById('anos').innerHTML=html;
 }
-function abrirAno(i){location.href='ano.html?v=19&ano='+i;}
+function abrirAno(i){location.href='ano.html?v=20&ano='+i;}
 async function mostrarConta(){
 const {data:{user}}=await db.auth.getUser();
 const el=document.getElementById('conta');
 if(user){
-el.innerHTML='👋 Olá, <b>'+user.email+'</b> <button class="sec" onclick="sair()">Sair</button>';
+const nome=(user.user_metadata&&user.user_metadata.nome)||localStorage.getItem('nomeUsuario')||user.email.split('@')[0];
+el.innerHTML='👋 Olá, <b>'+nome+'</b> '
++'<button class="sec" onclick="configurarNome()">⚙️ Meu nome</button>'
++'<button class="sec" onclick="sair()">Sair</button>';
 }else{
-el.innerHTML='<input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><br>'
+el.innerHTML='<input id="nomeCadastro" placeholder="Seu nome"><br>'
++'<input id="email" type="email" placeholder="Seu e-mail"><input id="senha" type="password" placeholder="Sua senha"><br>'
 +'<button onclick="entrar()">Entrar</button><button class="sec" onclick="cadastrar()">Criar conta</button><p id="avisoConta"></p>';
 }
+}
+async function configurarNome(){
+const atual=localStorage.getItem('nomeUsuario')||'';
+const nome=prompt('Como você quer ser chamado(a) no site?',atual);
+if(!nome)return;
+localStorage.setItem('nomeUsuario',nome.trim());
+await db.auth.updateUser({data:{nome:nome.trim()}});
+mostrarConta();
 }
 async function entrar(){
 const email=document.getElementById('email').value;
@@ -82,9 +95,11 @@ if(error)document.getElementById('avisoConta').textContent='❌ '+error.message;
 else mostrarConta();
 }
 async function cadastrar(){
+const nome=document.getElementById('nomeCadastro').value.trim();
 const email=document.getElementById('email').value;
 const senha=document.getElementById('senha').value;
-const {error}=await db.auth.signUp({email:email,password:senha});
+const {error}=await db.auth.signUp({email:email,password:senha,options:{data:{nome:nome}}});
+if(nome)localStorage.setItem('nomeUsuario',nome);
 document.getElementById('avisoConta').textContent=error?('❌ '+error.message):'✅ Conta criada! Agora toca em Entrar.';
 }
 async function sair(){await db.auth.signOut();mostrarConta();}

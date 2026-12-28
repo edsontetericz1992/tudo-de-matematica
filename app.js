@@ -5,7 +5,7 @@ const email=document.getElementById('email').value.trim();
 const senha=document.getElementById('senha').value;
 if(!email||!senha){alert('Preencha e-mail e senha.');return;}
 const r=await SUPA.auth.signInWithPassword({email:email,password:senha});
-if(r.error){alert('Não deu pra entrar: '+r.error.message);return;}
+if(r.error){alert('Nao deu pra entrar: '+r.error.message);return;}
 usuarioAtual=r.data.user;
 atualizarLogin();carregarProgresso();
 alert('Bem-vindo de volta!');
@@ -13,10 +13,10 @@ alert('Bem-vindo de volta!');
 async function cadastrar(){
 const email=document.getElementById('email').value.trim();
 const senha=document.getElementById('senha').value;
-if(!email||senha.length<6){alert('Use e-mail válido e senha com pelo menos 6 caracteres.');return;}
+if(!email||senha.length<6){alert('Use e-mail valido e senha com pelo menos 6 caracteres.');return;}
 const r=await SUPA.auth.signUp({email:email,password:senha,options:{emailRedirectTo:location.href}});
-if(r.error){alert('Não deu pra cadastrar: '+r.error.message);return;}
-alert('Conta criada! Se pedirmos, confirme pelo e-mail e depois entre.');
+if(r.error){alert('Nao deu pra cadastrar: '+r.error.message);return;}
+alert('Conta criada! Confirme pelo e-mail e depois entre.');
 }
 async function sair(){
 await SUPA.auth.signOut();
@@ -29,7 +29,7 @@ if(btn)btn.style.display=usuarioAtual?'inline-block':'none';
 const campo=document.getElementById('camposLogin');
 if(campo)campo.style.display=usuarioAtual?'none':'block';
 const info=document.getElementById('infoUsuario');
-if(info)info.textContent=usuarioAtual?'Olá, '+usuarioAtual.email:'Entre pra salvar seu progresso';
+if(info)info.textContent=usuarioAtual?'Ola, '+usuarioAtual.email:'Entre pra salvar seu progresso';
 }
 async function carregarProgresso(){
 const el=document.getElementById('progressoTexto');
@@ -38,7 +38,7 @@ const r=await SUPA.from('progresso').select('*').eq('user_id',usuarioAtual.id).m
 if(r.data){
 document.getElementById('pontos').textContent=r.data.pontos;
 document.getElementById('progresso').value=r.data.porcentagem;
-if(el)el.textContent=r.data.porcentagem+'% concluído';
+if(el)el.textContent=r.data.porcentagem+'% concluido';
 }
 }
 function abrirAno(i){location.href='ano.html?ano='+i;}

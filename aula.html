@@ -3,103 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula</title>
+<title>Aula - Tudo de Matemática</title>
 <style>
 *{font-family:Arial,sans-serif;box-sizing:border-box}
-body{margin:0;background:#f7f8fa;color:#21242c}
-main{max-width:800px;margin:auto;padding:20px}
-.card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:24px;margin:16px 0;line-height:1.7;font-size:17px}
+body{margin:0;color:#21242c;min-height:100vh;background:linear-gradient(160deg,#0082fb 0%,#0064e0 35%,#7b3fe4 75%,#c13584 115%);background-attachment:fixed}
+body.noturno{background:linear-gradient(160deg,#0b1026 0%,#141b3d 45%,#2a1450 80%,#3d1030 115%);background-attachment:fixed;color:#e8eaf2}
+main{max-width:900px;margin:auto;padding:20px}
+h1{text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.25)}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
-.exercicio{border-top:1px solid #e2e5ea;padding:16px 0}
-.exercicio input{width:180px;max-width:70%;padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px}
-.retorno{margin-top:8px;padding:12px;border-radius:10px;display:none}
-.certo{background:#e6f7e9}
-.errado{background:#fdecec}
+input{padding:11px;border:2px solid #ccc;border-radius:10px;font-size:16px;margin:4px;max-width:90%}
+.cartao{background:#eef4ff;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 4px 14px rgba(0,0,0,.18);color:#21242c;line-height:1.6}
+body.noturno .cartao{background:#1c2342;color:#e8eaf2}
+.cartao h2{margin-top:0}
+.aula{background:#fff;border-radius:16px;padding:16px;margin:12px 0;color:#21242c}
+body.noturno .aula{background:#232c52;color:#e8eaf2}
+.exercicio{background:#fff;border-radius:16px;padding:16px;margin:12px 0;color:#21242c}
+body.noturno .exercicio{background:#232c52;color:#e8eaf2}
+.feedback{font-weight:bold;margin-top:8px}
 </style>
 </head>
 <body>
 <main>
-<button class="sec" onclick="voltar()">← Voltar pros módulos</button>
-<div class="card">
+<button class="sec" id="voltar">⬅ Voltar pros módulos</button>
 <h1 id="titulo">Carregando...</h1>
 <div id="conteudo"></div>
-<div id="exercicios"></div>
-</div>
-<button onclick="concluir()">✅ Concluir módulo e ganhar 20 pontos</button>
-<p id="aviso"></p>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=18"></script>
-<script src="anos1.js?v=18"></script>
-<script src="anos2.js?v=18"></script>
-<script src="conteudo1.js?v=18"></script>
-<script src="conteudo2.js?v=18"></script>
-<script src="exercicios1.js?v=18"></script>
-<script src="exercicios2.js?v=18"></script>
+<script src="anos1.js?v=34"></script>
+<script src="anos2.js?v=34"></script>
+<script src="exercicios1.js?v=34"></script>
+<script src="exercicios2.js?v=34"></script>
 <script>
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const p=new URLSearchParams(location.search);
-const anoIdx=Number(p.get('ano')||0);
-const modIdx=Number(p.get('modulo')||0);
-const anoObj=ANOS[anoIdx];
-const ano=anoObj.ano;
-const modulo=anoObj.modulos[modIdx][0];
-const chave=ano+'|'+modulo;
-document.getElementById('titulo').textContent=modulo+' • '+ano;
-let texto=CONTEUDO[chave]||'<p>🚧 Aula em construcao, volta logo!</p>';
-const corte=texto.indexOf('<h3>Exercícios');
-if(corte>=0)texto=texto.substring(0,corte);
-document.getElementById('conteudo').innerHTML=texto;
-const lista=(typeof EXERCICIOS!=='undefined'&&EXERCICIOS[chave])||[];
+if(localStorage.getItem('modoNoturno')==='sim')document.body.classList.add('noturno');
+const EXPLICACOES={
+'1º ano Fundamental|Números de 0 a 100':'Os números servem para contar. Contamos um de cada vez: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10... Depois do 10 vem 11, 12, 13, até chegar no 100, que é o número cem. Para contar objetos, aponte para cada um e fale um número, sem pular nenhum e sem repetir. Exemplo: 🍎🍎🍎🍎 são 4 maçãs.',
+'1º ano Fundamental|Maior, menor e igual':'Para comparar dois números, vemos qual representa mais quantidade. Usamos os sinais: > maior que, < menor que e = igual a. A boquinha do sinal sempre abre para o número maior. Exemplo: 7 > 3, porque 7 é maior que 3. E 5 = 5, porque são iguais.',
+'1º ano Fundamental|Antecessor e sucessor':'Antecessor é o número que vem antes. Sucessor é o número que vem depois. Exemplo: o antecessor de 8 é 7, e o sucessor de 8 é 9. Na fila fica assim: 7, 8, 9. Para achar o sucessor, some 1. Para achar o antecessor, tire 1.',
+'1º ano Fundamental|Dezena e unidade':'Quando juntamos 10 unidades, formamos 1 dezena. Num número de dois algarismos, o primeiro conta as dezenas e o segundo conta as unidades. Exemplo: 23 tem 2 dezenas e 3 unidades, porque 23 = 20 + 3.',
+'1º ano Fundamental|Adição: juntando':'Adicionar é juntar quantidades. Usamos o sinal +. Exemplo: Ana tinha 3 lápis e ganhou 2. Fazemos 3 + 2 = 5. Ana ficou com 5 lápis. Na reta numérica, adicionar é andar para a direita.',
+'1º ano Fundamental|Subtração: tirando':'Subtrair é tirar uma quantidade da outra. Usamos o sinal −. Exemplo: Pedro tinha 6 balas e comeu 2. Fazemos 6 − 2 = 4. Sobraram 4 balas. Na reta numérica, subtrair é andar para a esquerda.',
+'1º ano Fundamental|Problemas de juntar e tirar':'Nos problemas, primeiro descubra o que aconteceu: juntou ou tirou? Se juntou, some. Se tirou, subtraia. Exemplo: tinha 5 passarinhos e chegaram 3. Juntou, então 5 + 3 = 8 passarinhos. Depois confira se a resposta faz sentido.',
+'1º ano Fundamental|Formas geométricas':'As formas ao nosso redor têm nome: o quadrado tem 4 lados iguais, o retângulo tem lados opostos iguais, o triângulo tem 3 lados e o círculo é redondo, sem lados e sem cantos. Exemplo: a roda da bicicleta é um círculo e a porta é um retângulo.',
+'1º ano Fundamental|Posição':'Usamos palavras para dizer onde as coisas estão: esquerda, direita, em cima, embaixo, dentro, fora, na frente e atrás. Exemplo: o livro está em cima da mesa e o gato está embaixo da mesa.',
+'1º ano Fundamental|Medidas no dia a dia':'Medimos o comprimento com régua e fita métrica, o peso com balança, a febre com termômetro e a quantidade de líquido com copos, garrafas e baldes. Exemplo: uma garrafa de 1 litro guarda mais água que um copo.',
+'1º ano Fundamental|Calendário e tempo':'A semana tem 7 dias: domingo, segunda, terça, quarta, quinta, sexta e sábado. O ano tem 12 meses, de janeiro a dezembro. Exemplo: se hoje é segunda, amanhã é terça e ontem foi domingo.',
+'1º ano Fundamental|Dinheiro':'Usamos moedas e cédulas para comprar. Temos moedas de 5, 10, 25 e 50 centavos e de 1 real. 100 centavos formam 1 real. Exemplo: duas moedas de 50 centavos juntas valem 1 real. Troco é o dinheiro que volta quando pagamos a mais.',
+'1º ano Fundamental|Gráficos e tabelas':'Gráficos e tabelas organizam informações para a gente enxergar melhor. Num gráfico de barras, a barra maior significa maior quantidade. Exemplo: se a maçã tem 5 votos e a banana tem 3, a maçã foi a mais escolhida.'
+};
+const parametros=new URLSearchParams(location.search);
+const indiceAno=parseInt(parametros.get('ano')||'0',10);
+const indiceModulo=parseInt(parametros.get('modulo')||'0',10);
+const anoObj=ANOS[indiceAno];
+const modulo=anoObj?anoObj.modulos[indiceModulo]:null;
+document.getElementById('voltar').onclick=function(){location.href='ano.html?v=34&ano='+indiceAno;};
 function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
-function salvarResposta(i,resposta,acertou){
-const todas=lerRespostas();
-if(!todas[chave])todas[chave]={};
-todas[chave][i]={resposta:resposta,acertou:acertou};
-localStorage.setItem('respostas',JSON.stringify(todas));
+function normalizar(texto){
+return texto.toString().trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
-if(lista.length){
-let html='<h3>✏️ Exercícios</h3><p>Responda e toque em Verificar. Errar faz parte, a explicação aparece de qualquer jeito.</p>';
-lista.forEach(function(ex,i){
-html+='<div class="exercicio"><p><b>'+(i+1)+')</b> '+ex.p+'</p><input id="resp'+i+'" placeholder="Sua resposta"><button onclick="verificar('+i+')">Verificar</button><div class="retorno" id="ret'+i+'"></div></div>';
+function montar(){
+if(!modulo){document.getElementById('titulo').textContent='Módulo não encontrado';return;}
+document.getElementById('titulo').textContent=modulo[0];
+const chave=anoObj.ano+'|'+modulo[0];
+const topicos=modulo[2].split(';');
+const explicacao=EXPLICACOES[chave];
+let html='<div class="cartao"><h2>📚 Aula</h2>';
+if(explicacao)html+='<p>'+explicacao+'</p>';
+topicos.forEach(function(topico,j){
+html+='<div class="aula"><b>Aula '+(j+1)+': '+topico.trim()+'</b>';
+if(!explicacao)html+='<p>Nesta aula você vai aprender: '+topico.trim().toLowerCase()+'. Leia com calma, tente fazer um exemplo no caderno e depois resolva os exercícios abaixo.</p>';
+html+='</div>';
 });
-document.getElementById('exercicios').innerHTML=html;
-const salvas=lerRespostas()[chave]||{};
-Object.keys(salvas).forEach(function(i){
-const campo=document.getElementById('resp'+i);
-if(campo){campo.value=salvas[i].resposta;mostrarRetorno(Number(i),salvas[i].acertou);}
+html+='</div>';
+const exercicios=EXERCICIOS[chave]||[];
+if(exercicios.length){
+html+='<div class="cartao"><h2>✏️ Exercícios</h2>';
+exercicios.forEach(function(ex,j){
+html+='<div class="exercicio"><b>'+(j+1)+'.</b> '+ex.p+'<br>'
++'<input id="resposta-'+j+'" placeholder="Sua resposta">'
++'<button onclick="corrigir('+j+')">Responder</button>'
++'<div class="feedback" id="feedback-'+j+'"></div></div>';
 });
+html+='</div>';
+}else{
+html+='<div class="cartao">Os exercícios deste módulo ainda estão sendo preparados.</div>';
 }
-function normalizar(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'').replace(',','.');}
-function mostrarRetorno(i,acertou){
-const ex=lista[i];
-const ret=document.getElementById('ret'+i);
-ret.style.display='block';
-if(acertou){ret.className='retorno certo';ret.innerHTML='✅ <b>Isso aí, acertou!</b><br>'+ex.e;}
-else{ret.className='retorno errado';ret.innerHTML='❌ <b>Não foi dessa vez.</b> A resposta certa é <b>'+ex.r[0]+'</b>.<br>'+ex.e;}
+document.getElementById('conteudo').innerHTML=html;
 }
-function verificar(i){
-const ex=lista[i];
-const valor=document.getElementById('resp'+i).value;
-const digitado=normalizar(valor);
-const ret=document.getElementById('ret'+i);
-if(!digitado){ret.style.display='block';ret.className='retorno errado';ret.innerHTML='✍️ Digita uma resposta primeiro, mesmo que seja um chute.';return;}
-const acertou=ex.r.some(function(r){return normalizar(r)===digitado;});
-salvarResposta(i,valor,acertou);
-mostrarRetorno(i,acertou);
+function corrigir(j){
+const chave=anoObj.ano+'|'+modulo[0];
+const ex=EXERCICIOS[chave][j];
+const digitado=document.getElementById('resposta-'+j).value;
+const acertou=ex.r.some(function(r){return normalizar(r)===normalizar(digitado);});
+const respostas=lerRespostas();
+if(!respostas[chave])respostas[chave]={};
+respostas[chave][j]={acertou:acertou};
+localStorage.setItem('respostas',JSON.stringify(respostas));
+document.getElementById('feedback-'+j).textContent=(acertou?'✅ Acertou! ':'❌ Não foi dessa vez. ')+ex.e;
 }
-function voltar(){location.href='ano.html?v=18&ano='+anoIdx;}
-async function concluir(){
-const id=chave;
-let feitos=[];
-try{feitos=JSON.parse(localStorage.getItem('modulosFeitos_geral')||'[]');}catch(e){}
-if(!feitos.includes(id)){feitos.push(id);localStorage.setItem('modulosFeitos_geral',JSON.stringify(feitos));}
-const {data:{user}}=await db.auth.getUser();
-if(!user){document.getElementById('aviso').textContent='🎉 Modulo concluido! Entre na pagina inicial pra salvar os pontos na sua conta.';return;}
-await db.from('progresso').upsert({user_id:user.id,ano:ano,modulo:modulo,pontos:20},{onConflict:'user_id,ano,modulo'});
-document.getElementById('aviso').textContent='🎉 Modulo concluido! +20 pontos';
-}
+montar();
 </script>
 </body>
 </html>

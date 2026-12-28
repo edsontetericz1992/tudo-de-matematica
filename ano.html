@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ano - Tudo de Matemática</title>
+<style>
+*{font-family:Arial,sans-serif;box-sizing:border-box}
+body{margin:0;background:#f7f8fa;color:#21242c}
+header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;flex-wrap:wrap;gap:10px}
+.logo{font-size:22px;font-weight:bold;color:#1865f2}
+main{max-width:800px;margin:auto;padding:20px}
+button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
+button.sec{background:#eef4ff;color:#1865f2}
+.modulo{display:block;width:100%;text-align:left;background:#fff;color:#21242c;border:1px solid #e2e5ea;border-radius:12px;padding:16px;margin:8px 0}
+.modulo small{color:#666}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Tudo de Matemática</div>
+<button class="sec" onclick="voltar()">⬅ Voltar pros anos</button>
+</header>
+<main>
+<h1 id="tituloAno" style="text-align:center">Carregando...</h1>
+<p style="text-align:center">Escolha um módulo pra abrir a aula dele.</p>
+<div id="modulos"></div>
+</main>
+<script src="anos1.js?v=8"></script>
+<script src="anos2.js?v=8"></script>
+<script src="ano.js?v=8"></script>
+</body>
+</html>

@@ -30,13 +30,13 @@ button.sec{background:#eef4ff;color:#1865f2}
 <p id="aviso"></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=17"></script>
-<script src="anos1.js?v=17"></script>
-<script src="anos2.js?v=17"></script>
-<script src="conteudo1.js?v=17"></script>
-<script src="conteudo2.js?v=17"></script>
-<script src="exercicios1.js?v=17"></script>
-<script src="exercicios2.js?v=17"></script>
+<script src="config.js?v=18"></script>
+<script src="anos1.js?v=18"></script>
+<script src="anos2.js?v=18"></script>
+<script src="conteudo1.js?v=18"></script>
+<script src="conteudo2.js?v=18"></script>
+<script src="exercicios1.js?v=18"></script>
+<script src="exercicios2.js?v=18"></script>
 <script>
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const p=new URLSearchParams(location.search);
@@ -52,25 +52,44 @@ const corte=texto.indexOf('<h3>Exercícios');
 if(corte>=0)texto=texto.substring(0,corte);
 document.getElementById('conteudo').innerHTML=texto;
 const lista=(typeof EXERCICIOS!=='undefined'&&EXERCICIOS[chave])||[];
+function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
+function salvarResposta(i,resposta,acertou){
+const todas=lerRespostas();
+if(!todas[chave])todas[chave]={};
+todas[chave][i]={resposta:resposta,acertou:acertou};
+localStorage.setItem('respostas',JSON.stringify(todas));
+}
 if(lista.length){
 let html='<h3>✏️ Exercícios</h3><p>Responda e toque em Verificar. Errar faz parte, a explicação aparece de qualquer jeito.</p>';
 lista.forEach(function(ex,i){
 html+='<div class="exercicio"><p><b>'+(i+1)+')</b> '+ex.p+'</p><input id="resp'+i+'" placeholder="Sua resposta"><button onclick="verificar('+i+')">Verificar</button><div class="retorno" id="ret'+i+'"></div></div>';
 });
 document.getElementById('exercicios').innerHTML=html;
+const salvas=lerRespostas()[chave]||{};
+Object.keys(salvas).forEach(function(i){
+const campo=document.getElementById('resp'+i);
+if(campo){campo.value=salvas[i].resposta;mostrarRetorno(Number(i),salvas[i].acertou);}
+});
 }
 function normalizar(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,'').replace(',','.');}
-function verificar(i){
+function mostrarRetorno(i,acertou){
 const ex=lista[i];
-const digitado=normalizar(document.getElementById('resp'+i).value);
 const ret=document.getElementById('ret'+i);
 ret.style.display='block';
-if(!digitado){ret.className='retorno errado';ret.innerHTML='✍️ Digita uma resposta primeiro, mesmo que seja um chute.';return;}
-const acertou=ex.r.some(function(r){return normalizar(r)===digitado;});
 if(acertou){ret.className='retorno certo';ret.innerHTML='✅ <b>Isso aí, acertou!</b><br>'+ex.e;}
 else{ret.className='retorno errado';ret.innerHTML='❌ <b>Não foi dessa vez.</b> A resposta certa é <b>'+ex.r[0]+'</b>.<br>'+ex.e;}
 }
-function voltar(){location.href='ano.html?v=17&ano='+anoIdx;}
+function verificar(i){
+const ex=lista[i];
+const valor=document.getElementById('resp'+i).value;
+const digitado=normalizar(valor);
+const ret=document.getElementById('ret'+i);
+if(!digitado){ret.style.display='block';ret.className='retorno errado';ret.innerHTML='✍️ Digita uma resposta primeiro, mesmo que seja um chute.';return;}
+const acertou=ex.r.some(function(r){return normalizar(r)===digitado;});
+salvarResposta(i,valor,acertou);
+mostrarRetorno(i,acertou);
+}
+function voltar(){location.href='ano.html?v=18&ano='+anoIdx;}
 async function concluir(){
 const id=chave;
 let feitos=[];

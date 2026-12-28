@@ -3,36 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aula - Tudo de Matemática</title>
+<title>Aula</title>
 <style>
 *{font-family:Arial,sans-serif;box-sizing:border-box}
 body{margin:0;background:#f7f8fa;color:#21242c}
-header{background:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;flex-wrap:wrap;gap:10px}
-.logo{font-size:22px;font-weight:bold;color:#1865f2}
 main{max-width:800px;margin:auto;padding:20px}
-.card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:24px;line-height:1.7;font-size:18px}
+.card{background:#fff;border:1px solid #e2e5ea;border-radius:16px;padding:24px;margin:16px 0;line-height:1.7;font-size:17px}
 button{background:#1865f2;color:#fff;border:0;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px}
 button.sec{background:#eef4ff;color:#1865f2}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Tudo de Matemática</div>
-<button class="sec" onclick="voltar()">⬅ Voltar pros módulos</button>
-</header>
 <main>
-<h1 id="tituloAula" style="text-align:center">Carregando...</h1>
-<p id="infoAula" style="text-align:center"></p>
-<section class="card" id="textoAula"></section>
-<p style="text-align:center">
-<button onclick="concluir()">✅ Concluir módulo e ganhar 20 pontos</button>
-</p>
+<button class="sec" onclick="location.href='index.html'">← Voltar</button>
+<div class="card">
+<h1 id="titulo">Carregando...</h1>
+<div id="conteudo"></div>
+</div>
+<button id="btnConcluir" onclick="concluir()">✅ Concluir aula (+10 pontos)</button>
+<p id="aviso"></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js?v=9"></script>
-<script src="anos1.js?v=9"></script>
-<script src="anos2.js?v=9"></script>
-<script src="conteudo1.js?v=9"></script>
-<script src="aula.js?v=9"></script>
+<script src="config.js?v=15"></script>
+<script src="anos1.js?v=15"></script>
+<script src="anos2.js?v=15"></script>
+<script src="conteudo1.js?v=15"></script>
+<script src="conteudo2.js?v=15"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const p=new URLSearchParams(location.search);
+const ano=p.get('ano'),modulo=p.get('modulo');
+document.getElementById('titulo').textContent=modulo+' • '+ano;
+const texto=CONTEUDO[ano+'|'+modulo];
+document.getElementById('conteudo').innerHTML=texto||'<p>🚧 Aula em construcao, volta logo!</p>';
+async function concluir(){
+const {data:{user}}=await db.auth.getUser();
+if(!user){document.getElementById('aviso').textContent='Entre na pagina inicial pra salvar seu progresso.';return;}
+await db.from('progresso').upsert({user_id:user.id,ano:ano,modulo:modulo,pontos:10},{onConflict:'user_id,ano,modulo'});
+document.getElementById('aviso').textContent='🎉 Aula concluida! +10 pontos';
+}
+</script>
 </body>
 </html>

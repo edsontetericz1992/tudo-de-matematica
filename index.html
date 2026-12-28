@@ -33,7 +33,7 @@ li{margin:8px 0;font-size:17px}
 <body>
 <header>
 <div class="logo">Tudo de Matemática</div>
-<div id="areaUsuario">Carregando...</div>
+<div id="areaUsuario">Aprenda no seu ritmo</div>
 </header>
 
 <section class="caixa" id="caixaLogin">
@@ -64,119 +64,7 @@ li{margin:8px 0;font-size:17px}
 </section>
 
 <section class="caixa oculto" id="caixaPerfil">
-<img id="fotoPerfil" alt="Foto de perfil">
-<h2 id="nomeAluno" style="text-align:center"></h2>
-<p style="text-align:center">⭐ Pontos: <b id="pontos">0</b> 🏅 Medalha: <b id="medalha">Nenhuma ainda</b></p>
-<label>Foto de perfil (opcional): <input type="file" accept="image/*" onchange="trocarFoto(event)"></label>
-<button onclick="recompensaDiaria()">🎁 Recompensa diária</button>
-<button class="sec" onclick="sair()">Sair</button>
-<p id="msgPerfil"></p>
-</section>
-
-<section class="hero">
-<h1>Matemática sem mistério.</h1>
-<p>Escolha seu ano e siga as aulas na ordem, do 1º ano até o ENEM.</p>
-<div style="max-width:500px;margin:20px auto">
-<p>Seu progresso geral: <b id="porcentagem">0%</b></p>
-<div class="barra"><div class="progresso" id="progresso"></div></div>
-</div>
-</section>
-
-<nav id="anos"></nav>
-<main id="modulos"></main>
-
-<section id="aula">
-<p id="aulaAno" style="color:#1865f2;font-weight:bold"></p>
-<h2 id="aulaTitulo"></h2>
-<p id="aulaInfo"></p>
-<h3>Nesta aula você vai aprender:</h3>
-<ul id="aulaTopicos"></ul>
-<div id="aulaExtra"></div>
-<button onclick="concluir()">✅ Concluir módulo e ganhar pontos</button>
-<p id="msgAula"></p>
-</section>
-
-<script>
-const supabaseClient = supabase.createClient(
-'https://viqkqxeymxcntyqbnrze.supabase.co',
-'sb_publishable_rXRCSRDZuyGSKc7ynN2FqQ_-rpoOwux'
-);
-let usuario = null;
-const caixaLogin=document.getElementById('caixaLogin');
-const caixaCadastro=document.getElementById('caixaCadastro');
-const caixaPerfil=document.getElementById('caixaPerfil');
-function mostrarCadastro(){caixaLogin.classList.add('oculto');caixaCadastro.classList.remove('oculto');}
-function mostrarLogin(){caixaCadastro.classList.add('oculto');caixaLogin.classList.remove('oculto');}
-async function cadastrar(){
-const dados={nome:document.getElementById('cadNome').value,sobrenome:document.getElementById('cadSobrenome').value,idade:document.getElementById('cadIdade').value,escolaridade:document.getElementById('cadEscolaridade').value};
-const r=await supabaseClient.auth.signUp({email:document.getElementById('cadEmail').value,password:document.getElementById('cadSenha').value,options:{data:dados,emailRedirectTo:'https://edsontetericz1992.github.io/tudo-de-matematica/'}});
-document.getElementById('msgCadastro').textContent=r.error?('Erro: '+r.error.message):'Conta criada! Abre seu e-mail e clica no link de confirmação.';
-}
-async function entrar(){
-const r=await supabaseClient.auth.signInWithPassword({email:document.getElementById('loginEmail').value,password:document.getElementById('loginSenha').value});
-document.getElementById('msgLogin').textContent=r.error?('Erro: '+r.error.message):'Entrou!';
-}
-async function recuperar(){
-const email=document.getElementById('loginEmail').value;
-if(!email){document.getElementById('msgLogin').textContent='Digita seu e-mail primeiro.';return;}
-const r=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:'https://edsontetericz1992.github.io/tudo-de-matematica/'});
-document.getElementById('msgLogin').textContent=r.error?('Erro: '+r.error.message):'Te mandamos um e-mail pra criar senha nova.';
-}
-async function sair(){await supabaseClient.auth.signOut();}
-function chave(n){return n+'_'+(usuario?usuario.id:'visitante');}
-function pegarPontos(){return Number(localStorage.getItem(chave('pontos'))||0);}
-function darPontos(q){localStorage.setItem(chave('pontos'),pegarPontos()+q);atualizarPerfil();}
-function medalhaDe(p){return p>=1000?'🥇 Ouro':p>=500?'🥈 Prata':p>=200?'🥉 Bronze':p>=50?'⭐ Iniciante':'Nenhuma ainda';}
-function atualizarPerfil(){
-document.getElementById('pontos').textContent=pegarPontos();
-document.getElementById('medalha').textContent=medalhaDe(pegarPontos());
-document.getElementById('areaUsuario').textContent='⭐ '+pegarPontos()+' pontos';
-const foto=localStorage.getItem(chave('foto'));
-if(foto)document.getElementById('fotoPerfil').src=foto;
-}
-function recompensaDiaria(){
-const hoje=new Date().toDateString();
-if(localStorage.getItem(chave('recompensa'))===hoje){document.getElementById('msgPerfil').textContent='Você já pegou a recompensa de hoje. Volta amanhã!';return;}
-localStorage.setItem(chave('recompensa'),hoje);darPontos(10);
-document.getElementById('msgPerfil').textContent='+10 pontos! Recompensa diária coletada.';
-}
-function trocarFoto(e){
-const leitor=new FileReader();
-leitor.onload=function(){localStorage.setItem(chave('foto'),leitor.result);document.getElementById('fotoPerfil').src=leitor.result;};
-leitor.readAsDataURL(e.target.files[0]);
-}
-supabaseClient.auth.onAuthStateChange(function(evento,sessao){
-usuario=sessao?sessao.user:null;
-if(usuario){
-caixaLogin.classList.add('oculto');caixaCadastro.classList.add('oculto');caixaPerfil.classList.remove('oculto');
-const d=usuario.user_metadata||{};
-document.getElementById('nomeAluno').textContent='Olá, '+(d.nome||'')+' '+(d.sobrenome||'');
-atualizarPerfil();
-}else{
-caixaPerfil.classList.add('oculto');caixaLogin.classList.remove('oculto');
-document.getElementById('areaUsuario').textContent='Aprenda no seu ritmo';
-}
-desenharAnos();desenharModulos();
-});
-
-// Cada módulo: [nome, quantidade de aulas, tópicos separados por ponto e vírgula]
-const ANOS=[
-{ano:'1º ano Fundamental',modulos:[
-['Números até 10',6,'Contar objetos; Ligar número à quantidade; Escrever de 0 a 10; Ordem crescente e decrescente'],
-['Antes, depois e entre',3,'Antecessor e sucessor; Número que falta na sequência; Reta numérica'],
-['Comparar quantidades',3,'Mais, menos e igual; Maior e menor; Primeiro, segundo e terceiro'],
-['Números até 20',4,'Contagem até 20; Dezena e unidade; Agrupar de 10 em 10'],
-['Adição inicial',6,'Juntar objetos; Somar com desenho; Somar na reta numérica; Somas até 10 e até 20'],
-['Subtração inicial',6,'Tirar objetos; Quanto sobrou; Quanto falta; Subtração com desenho'],
-['Formas geométricas',4,'Quadrado, círculo, triângulo e retângulo; Formas nos objetos do dia a dia'],
-['Medidas do dia a dia',4,'Mais comprido e mais curto; Mais pesado e mais leve; Manhã, tarde e noite; Dias da semana'],
-['Dinheiro inicial',2,'Conhecer moedas e cédulas; Juntar valores pequenos']]},
-{ano:'2º ano Fundamental',modulos:[
-['Números até 100',5,'Dezena e unidade; Quadro de números; Contar de 2 em 2, 5 em 5 e 10 em 10; Par e ímpar'],
-['Adição sem e com reserva',9,'Conta armada; O vai um com palitinhos; Somas até 100'],
-['Subtração sem e com reserva',9,'Conta armada; O empresta um; Subtrações até 100'],
-['Problemas de soma e subtração',5,'Juntar, tirar, comparar e completar; Desenho e frase de resposta'],
-['Multiplicação inicial',5,'Somar parcelas iguais; Dobro e triplo; Tabuada do 2, 5 e 10'],
+<img idcação inicial',5,'Somar parcelas iguais; Dobro e triplo; Tabuada do 2, 5 e 10'],
 ['Divisão inicial',4,'Repartir igualmente; Metade; Divisão com desenho'],
 ['Geometria e medidas',5,'Lados e vértices; Medir com régua; Relógio: hora exata; Calendário'],
 ['Dinheiro',3,'Troco simples; Somar preços; Quanto falta pra comprar']]},

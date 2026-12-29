@@ -6,87 +6,42 @@
 <title>Tudo de Matemática</title>
 <style>
 *{font-family:Arial,sans-serif;box-sizing:border-box}
-body{margin:0;color:#fff;min-height:100vh;background:linear-gradient(180deg,#1a2a6c 0%,#2a3a8f 30%,#7b3fe4 70%,#c13584 115%);background-attachment:fixed;overflow-x:hidden}
-body.noturno{background:linear-gradient(180deg,#05081a 0%,#0b1026 40%,#1c1140 75%,#2a0f2e 115%);background-attachment:fixed}
-main{max-width:640px;margin:auto;padding:20px 14px 40px}
-h1{text-align:center;text-shadow:0 3px 12px rgba(0,0,0,.45);margin:10px 0 4px}
-.sub{text-align:center;opacity:.9;margin:0 0 18px}
-button{background:#1865f2;color:#fff;border:0;padding:11px 18px;border-radius:999px;cursor:pointer;font-weight:bold;margin:4px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.topo{text-align:center;margin-bottom:26px}
-.predio{width:min(92vw,430px);margin:0 auto;filter:drop-shadow(18px 22px 22px rgba(0,0,0,.45))}
-.telhado{position:relative;height:74px;background:linear-gradient(180deg,#fdf6ec,#e8dcc8);border-radius:10px 10px 4px 4px;box-shadow:inset 0 -10px 0 #cbb894}
-.telhado:before{content:"";position:absolute;left:14px;right:14px;top:12px;bottom:16px;background:repeating-linear-gradient(45deg,#b98a5e 0 8px,#a87a50 8px 16px);border-radius:6px;opacity:.85}
-.caixa{position:absolute;top:-34px;width:52px;height:52px;background:linear-gradient(90deg,#ff7a2f,#ffb03a 55%,#ff7a2f);border-radius:10px 10px 6px 6px;box-shadow:inset 0 10px 0 rgba(255,255,255,.55),inset 0 24px 0 rgba(255,255,255,.55)}
-.caixa:before{content:"";position:absolute;top:-9px;left:8px;right:8px;height:14px;background:#8a4b2a;border-radius:50%}
-.caixa.um{left:56px}.caixa.dois{left:118px;top:-26px;width:46px;height:46px}
-.antena{position:absolute;right:44px;top:-30px;font-size:30px;color:#333}
-.andar{position:relative;cursor:pointer;padding:16px 14px 20px;background:linear-gradient(90deg,#7a3b26,#9c4f30 18%,#8a4229 55%,#6e3320);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(0,0,0,.13) 0 2px,transparent 2px 34px),linear-gradient(90deg,#7a3b26,#9c4f30 18%,#8a4229 55%,#6e3320);border-bottom:14px solid #f3e9d7;box-shadow:inset -26px 0 34px rgba(0,0,0,.38),inset 14px 0 24px rgba(255,190,120,.22);transition:transform .18s,filter .18s}
-.andar:hover,.andar:active{transform:translateX(-6px) scale(1.015);filter:brightness(1.14)}
-.janelas{display:flex;gap:12px;justify-content:space-between;padding-right:6px}
-.janela{flex:1;height:74px;border:5px solid #4a2c1c;border-radius:4px;background:linear-gradient(180deg,#ffe9a8,#ffb84d);box-shadow:0 0 22px rgba(255,180,70,.85),inset 0 0 0 3px rgba(255,255,255,.35);position:relative}
-.janela:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;background:#4a2c1c;transform:translateX(-50%)}
-.janela:after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:#4a2c1c;transform:translateY(-50%)}
-.janela.apagada{background:linear-gradient(180deg,#3d4a6b,#232c47);box-shadow:inset 0 0 0 3px rgba(255,255,255,.12)}
-.plaquinha{position:absolute;left:10px;bottom:20px;background:linear-gradient(180deg,#fff8ea,#ffe3ae);color:#5a3418;font-weight:bold;font-size:13px;padding:5px 11px;border-radius:999px;border:2px solid #8a5a2b;box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:2}
-.progresso{position:absolute;right:12px;bottom:20px;background:rgba(20,16,40,.72);color:#ffd98a;font-weight:bold;font-size:12px;padding:5px 10px;border-radius:999px;z-index:2}
-.sacada{height:12px;margin:8px -4px 0;background:repeating-linear-gradient(90deg,#2b2b33 0 5px,transparent 5px 22px);border-top:5px solid #2b2b33;border-bottom:5px solid #2b2b33;opacity:.9}
-.terreo .porta{width:58px;height:92px;background:linear-gradient(180deg,#ff9a3d,#e0641e);border:5px solid #4a2c1c;border-radius:8px 8px 0 0;box-shadow:0 0 26px rgba(255,150,60,.9);position:relative}
-.terreo .porta:after{content:"";position:absolute;right:8px;top:46px;width:8px;height:8px;background:#ffe9a8;border-radius:50%}
-.calcada{height:64px;background:linear-gradient(180deg,#e8a56b,#b96a3b);border-radius:6px 6px 14px 14px;box-shadow:inset 0 8px 0 rgba(255,230,190,.6);position:relative;margin-top:0}
-.poste{position:absolute;top:-58px;font-size:44px;filter:drop-shadow(0 0 14px rgba(255,190,90,.95))}
-.poste.esq{left:8px}.poste.dir{right:8px}
-.hidrante{position:absolute;right:64px;top:14px;font-size:30px}
+body{margin:0;color:#fff;background:#060b33}
+main{max-width:560px;margin:auto;padding:14px 0 30px}
+h1{text-align:center;text-shadow:0 3px 12px rgba(0,0,0,.6);margin:8px 0 2px}
+.sub{text-align:center;opacity:.92;margin:0 0 10px}
+.palco{position:relative;width:100%}
+.palco img{width:100%;display:block}
+.zona{position:absolute;left:24%;width:56%;cursor:pointer;border-radius:10px}
+.zona:active{background:rgba(255,210,110,.28)}
+.plaquinha{position:absolute;left:2%;top:50%;transform:translateY(-50%);background:linear-gradient(180deg,#fff8ea,#ffe3ae);color:#5a3418;font-weight:bold;font-size:11px;padding:3px 8px;border-radius:999px;border:2px solid #8a5a2b;box-shadow:0 3px 8px rgba(0,0,0,.5);white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
 <h1>🏫 Tudo de Matemática</h1>
-<p class="sub">Toque num andar do prédio para abrir os módulos daquele ano 👇</p>
-<div class="topo"><button id="botaoNoturno">🌙 Modo noturno</button></div>
-<div class="predio" id="predio"></div>
+<p class="sub">Toque num andar do prédio para abrir os módulos 👇</p>
+<div class="palco" id="palco">
+<img src="IMG-20261229-WA6719.jpg?v=38" alt="Prédio da escola">
+</div>
 </main>
-<script src="anos1.js?v=37"></script>
-<script src="anos2.js?v=37"></script>
-<script src="exercicios1.js?v=37"></script>
-<script src="exercicios2.js?v=37"></script>
+<script src="anos1.js?v=38"></script>
+<script src="anos2.js?v=38"></script>
 <script>
-if(localStorage.getItem('modoNoturno')==='sim')document.body.classList.add('noturno');
-document.getElementById('botaoNoturno').onclick=function(){
-const ligado=document.body.classList.toggle('noturno');
-localStorage.setItem('modoNoturno',ligado?'sim':'nao');
-};
-function lerRespostas(){try{return JSON.parse(localStorage.getItem('respostas')||'{}');}catch(e){return {};}}
-function montarPredio(){
-const respostas=lerRespostas();
-let html='<div class="telhado"><div class="caixa um"></div><div class="caixa dois"></div><div class="antena">📡</div></div>';
+const palco=document.getElementById('palco');
+const topo=12.5;
+const alturaTotal=76;
+const alturaAndar=alturaTotal/ANOS.length;
 for(let i=ANOS.length-1;i>=0;i--){
-const anoObj=ANOS[i];
-let total=0,feitos=0;
-anoObj.modulos.forEach(function(modulo){
-const chave=anoObj.ano+'|'+modulo[0];
-total+=(EXERCICIOS[chave]||[]).length;
-feitos+=Object.keys(respostas[chave]||{}).length;
-});
-const acesas=total?Math.round(feitos/total*4):0;
-let janelas='';
-if(i===0){
-janelas='<div class="porta"></div>';
-for(let j=0;j<3;j++)janelas+='<div class="janela'+(j<acesas?'':' apagada')+'"></div>';
-}else{
-for(let j=0;j<4;j++)janelas+='<div class="janela'+(j<acesas?'':' apagada')+'"></div>';
+const posicao=ANOS.length-1-i;
+const zona=document.createElement('div');
+zona.className='zona';
+zona.style.top=(topo+posicao*alturaAndar)+'%';
+zona.style.height=alturaAndar+'%';
+zona.innerHTML='<div class="plaquinha">'+ANOS[i].ano+'</div>';
+zona.onclick=(function(indice){return function(){location.href='ano.html?v=38&ano='+indice;};})(i);
+palco.appendChild(zona);
 }
-html+='<div class="andar'+(i===0?' terreo':'')+'" onclick="abrirAno('+i+')">'
-+'<div class="janelas">'+janelas+'</div>'
-+(i>0&&i%2===0?'<div class="sacada"></div>':'')
-+'<div class="plaquinha">'+anoObj.ano+'</div>'
-+'<div class="progresso">'+feitos+'/'+total+' ✓</div>'
-+'</div>';
-}
-html+='<div class="calcada"><div class="poste esq">🪔</div><div class="poste dir">🪔</div><div class="hidrante">🧯</div></div>';
-document.getElementById('predio').innerHTML=html;
-}
-function abrirAno(i){location.href='ano.html?v=37&ano='+i;}
-montarPredio();
 </script>
 </body>
 </html>
